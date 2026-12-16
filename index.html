@@ -463,6 +463,14 @@ const TABLE_COMPTES = "comptes_clients";
 const SUPABASE_URL = "https://joakfrqtlhbrtwyqhwfl.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpvYWtmcnF0bGhicnR3eXFod2ZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA0NzA0NTQsImV4cCI6MjEwNjA0NjQ1NH0.uS9vCuMYp96X7qsP5kzT_009-gvSdxBQWlRkpXKQ9Sw";
 
+const LOCALES_LANGUE = {
+    fr: "fr-FR",
+    en: "en-US",
+    de: "de-DE",
+    es: "es-ES",
+    it: "it-IT"
+};
+
 const TRADUCTIONS = {
     fr: {
         ssl: "Protection SSL Active",
@@ -472,6 +480,13 @@ const TRADUCTIONS = {
         tabConnexion: "Se connecter",
         tabInscription: "Ouvrir un compte",
         lblAuthNom: "Nom complet du titulaire",
+        phNom: "Ex: Jean Durand",
+        phEmail: "nom@exemple.com",
+        phTel: "06 12 34 56 78",
+        phBenef: "Ex: Cabinet Technique Durand",
+        phIban: "FR76 3000 6000 1234...",
+        nonSpecifie: "Non spécifié",
+        virementPrefix: "Virement à ",
         lblAuthEmail: "Adresse Email",
         lblAuthPass: "Mot de passe",
         lblInscrNom: "Nom complet / Raison Sociale",
@@ -530,12 +545,25 @@ const TRADUCTIONS = {
         recuLblTel: "Téléphone Bénéficiaire :",
         recuSecMontants: "Détails Réglementaires et Montants",
         recuLblFrais: "Frais d'émission interbancaire :",
-        recuValFrais: "0,00 € (Inclus)",
+        fraisInclusSuffix: " (Inclus)",
         recuLblAch: "Statut d'acheminement :",
         recuValAch: "Validé & Chiffré SSL",
         recuLblTotal: "Montant Total Débité :",
         btnTelecharger: "📥 Télécharger / Imprimer le reçu (PDF)",
-        btnRetour: "Retour"
+        btnRetour: "Retour",
+        promptAdmin: "🔒 Sécurité :\nSaisissez le CODE ADMINISTRATEUR :",
+        codeAdminIncorrect: "❌ Code administrateur incorrect.",
+        emailAdminManquant: "Veuillez saisir l'adresse e-mail du client à certifier.",
+        adminOk: "✅ Compte ({email}) certifié et crédité de {montant} dans Supabase.",
+        adminLocalWarn: "⚠️ Compte ({email}) mis à jour localement, mais vérifiez la table 'comptes_clients' sur Supabase.",
+        champsAuthManquants: "Veuillez remplir l'adresse e-mail et le mot de passe.",
+        compteCreeOk: "✅ Compte créé avec succès ! Bienvenue dans votre espace client.",
+        compteNonCertifie: "Opération refusée : votre compte n'est pas encore certifié.",
+        telBenefManquant: "Veuillez entrer le numéro de téléphone du bénéficiaire.",
+        montantInvalide: "Veuillez saisir un montant de virement valide.",
+        soldeInsuffisant: "Solde insuffisant ({solde} disponibles).",
+        erreurVirement: "Erreur lors de l'initiation du virement : ",
+        codeOtpInvalide: "Code de sécurité non valide. Échec de validation."
     },
     en: {
         ssl: "SSL Protection Active",
@@ -545,6 +573,13 @@ const TRADUCTIONS = {
         tabConnexion: "Sign In",
         tabInscription: "Open Account",
         lblAuthNom: "Account Holder Full Name",
+        phNom: "Ex: John Doe",
+        phEmail: "name@example.com",
+        phTel: "555 123 4567",
+        phBenef: "Ex: John Doe Consulting",
+        phIban: "GB29 NWBK 6016 1331 9268 19",
+        nonSpecifie: "Not specified",
+        virementPrefix: "Transfer to ",
         lblAuthEmail: "Email Address",
         lblAuthPass: "Password",
         lblInscrNom: "Full Name / Company Name",
@@ -603,12 +638,25 @@ const TRADUCTIONS = {
         recuLblTel: "Beneficiary Phone:",
         recuSecMontants: "Regulatory & Amount Details",
         recuLblFrais: "Interbank issuing fee:",
-        recuValFrais: "0.00 € (Included)",
+        fraisInclusSuffix: " (Included)",
         recuLblAch: "Routing status:",
         recuValAch: "Validated & SSL Encrypted",
         recuLblTotal: "Total Debited Amount:",
         btnTelecharger: "📥 Download / Print Receipt (PDF)",
-        btnRetour: "Back"
+        btnRetour: "Back",
+        promptAdmin: "🔒 Security:\nEnter the ADMINISTRATOR CODE:",
+        codeAdminIncorrect: "❌ Incorrect administrator code.",
+        emailAdminManquant: "Please enter the client's email address to certify.",
+        adminOk: "✅ Account ({email}) certified and credited with {montant} in Supabase.",
+        adminLocalWarn: "⚠️ Account ({email}) updated locally, but please check the 'comptes_clients' table in Supabase.",
+        champsAuthManquants: "Please enter both email address and password.",
+        compteCreeOk: "✅ Account created successfully! Welcome to your client portal.",
+        compteNonCertifie: "Operation declined: your account is not certified yet.",
+        telBenefManquant: "Please enter the beneficiary's phone number.",
+        montantInvalide: "Please enter a valid transfer amount.",
+        soldeInsuffisant: "Insufficient balance ({solde} available).",
+        erreurVirement: "Error initiating transfer: ",
+        codeOtpInvalide: "Invalid security code. Validation failed."
     },
     de: {
         ssl: "SSL-Schutz Aktiv",
@@ -618,6 +666,13 @@ const TRADUCTIONS = {
         tabConnexion: "Anmelden",
         tabInscription: "Konto eröffnen",
         lblAuthNom: "Vollständiger Name des Inhabers",
+        phNom: "Z. B. Max Mustermann",
+        phEmail: "name@beispiel.de",
+        phTel: "0151 12345678",
+        phBenef: "Z. B. Mustermann GmbH",
+        phIban: "DE89 3704 0044 0532 0130 00",
+        nonSpecifie: "Nicht angegeben",
+        virementPrefix: "Überweisung an ",
         lblAuthEmail: "E-Mail-Adresse",
         lblAuthPass: "Passwort",
         lblInscrNom: "Vollständiger Name / Firma",
@@ -676,12 +731,25 @@ const TRADUCTIONS = {
         recuLblTel: "Telefon des Empfängers:",
         recuSecMontants: "Regulatorische Angaben & Beträge",
         recuLblFrais: "Interbanken-Gebühr:",
-        recuValFrais: "0,00 € (Inklusive)",
+        fraisInclusSuffix: " (Inklusive)",
         recuLblAch: "Übermittlungsstatus:",
         recuValAch: "Geprüft & SSL-verschlüsselt",
         recuLblTotal: "Gesamtbetrag:",
         btnTelecharger: "📥 Beleg herunterladen / drucken (PDF)",
-        btnRetour: "Zurück"
+        btnRetour: "Zurück",
+        promptAdmin: "🔒 Sicherheit:\nGeben Sie den ADMINISTRATOR-CODE ein:",
+        codeAdminIncorrect: "❌ Falscher Administrator-Code.",
+        emailAdminManquant: "Bitte geben Sie die E-Mail-Adresse des Kunden ein.",
+        adminOk: "✅ Konto ({email}) zertifiziert und mit {montant} in Supabase gutgeschrieben.",
+        adminLocalWarn: "⚠️ Konto ({email}) lokal aktualisiert, bitte die Tabelle 'comptes_clients' in Supabase prüfen.",
+        champsAuthManquants: "Bitte E-Mail-Adresse und Passwort ausfüllen.",
+        compteCreeOk: "✅ Konto erfolgreich erstellt! Willkommen im Kundenbereich.",
+        compteNonCertifie: "Vorgang abgelehnt: Ihr Konto ist noch nicht zertifiziert.",
+        telBenefManquant: "Bitte die Telefonnummer des Empfängers eingeben.",
+        montantInvalide: "Bitte einen gültigen Überweisungsbetrag eingeben.",
+        soldeInsuffisant: "Unzureichendes Guthaben ({solde} verfügbar).",
+        erreurVirement: "Fehler beim Starten der Überweisung: ",
+        codeOtpInvalide: "Ungültiger Sicherheitscode. Bestätigung fehlgeschlagen."
     },
     es: {
         ssl: "Protección SSL Activa",
@@ -691,6 +759,13 @@ const TRADUCTIONS = {
         tabConnexion: "Iniciar sesión",
         tabInscription: "Abrir cuenta",
         lblAuthNom: "Nombre completo del titular",
+        phNom: "Ej: Juan Pérez",
+        phEmail: "nombre@ejemplo.com",
+        phTel: "612 345 678",
+        phBenef: "Ej: Pérez y Asociados",
+        phIban: "ES91 2100 0418 4502 0005 1332",
+        nonSpecifie: "No especificado",
+        virementPrefix: "Transferencia a ",
         lblAuthEmail: "Correo electrónico",
         lblAuthPass: "Contraseña",
         lblInscrNom: "Nombre completo / Razón social",
@@ -749,12 +824,25 @@ const TRADUCTIONS = {
         recuLblTel: "Teléfono del beneficiario:",
         recuSecMontants: "Detalles regulatorios y montos",
         recuLblFrais: "Comisión de emisión interbancaria:",
-        recuValFrais: "0,00 € (Incluida)",
+        fraisInclusSuffix: " (Incluida)",
         recuLblAch: "Estado de envío:",
         recuValAch: "Validado y cifrado SSL",
         recuLblTotal: "Monto total debitado:",
         btnTelecharger: "📥 Descargar / Imprimir comprobante (PDF)",
-        btnRetour: "Volver"
+        btnRetour: "Volver",
+        promptAdmin: "🔒 Seguridad:\nIngrese el CÓDIGO DE ADMINISTRADOR:",
+        codeAdminIncorrect: "❌ Código de administrador incorrecto.",
+        emailAdminManquant: "Ingrese el correo electrónico del cliente a certificar.",
+        adminOk: "✅ Cuenta ({email}) certificada y acreditada con {montant} en Supabase.",
+        adminLocalWarn: "⚠️ Cuenta ({email}) actualizada localmente, revise la tabla 'comptes_clients' en Supabase.",
+        champsAuthManquants: "Complete el correo electrónico y la contraseña.",
+        compteCreeOk: "✅ ¡Cuenta creada con éxito! Bienvenido a su espacio de cliente.",
+        compteNonCertifie: "Operación rechazada: su cuenta aún no está certificada.",
+        telBenefManquant: "Ingrese el número de teléfono del beneficiario.",
+        montantInvalide: "Ingrese un monto de transferencia válido.",
+        soldeInsuffisant: "Saldo insuficiente ({solde} disponibles).",
+        erreurVirement: "Error al iniciar la transferencia: ",
+        codeOtpInvalide: "Código de seguridad no válido. Error de validación."
     },
     it: {
         ssl: "Protezione SSL Attiva",
@@ -764,6 +852,13 @@ const TRADUCTIONS = {
         tabConnexion: "Accedi",
         tabInscription: "Apri un conto",
         lblAuthNom: "Nome completo dell'intestatario",
+        phNom: "Es: Mario Rossi",
+        phEmail: "nome@esempio.it",
+        phTel: "333 123 4567",
+        phBenef: "Es: Rossi Servizi Srl",
+        phIban: "IT60 X054 2811 1010 0000 0123 456",
+        nonSpecifie: "Non specificato",
+        virementPrefix: "Bonifico a ",
         lblAuthEmail: "Indirizzo Email",
         lblAuthPass: "Password",
         lblInscrNom: "Nome completo / Ragione sociale",
@@ -822,12 +917,25 @@ const TRADUCTIONS = {
         recuLblTel: "Telefono beneficiario:",
         recuSecMontants: "Dettagli normativi e importi",
         recuLblFrais: "Commissione di emissione interbancaria:",
-        recuValFrais: "0,00 € (Inclusa)",
+        fraisInclusSuffix: " (Inclusa)",
         recuLblAch: "Stato di inoltro:",
         recuValAch: "Validato e crittografato SSL",
         recuLblTotal: "Importo totale addebitato:",
         btnTelecharger: "📥 Scarica / Stampa ricevuta (PDF)",
-        btnRetour: "Indietro"
+        btnRetour: "Indietro",
+        promptAdmin: "🔒 Sicurezza:\nInserisci il CODICE AMMINISTRATORE:",
+        codeAdminIncorrect: "❌ Codice amministratore non valido.",
+        emailAdminManquant: "Inserisci l'indirizzo e-mail del cliente da certificare.",
+        adminOk: "✅ Conto ({email}) certificato e accreditato di {montant} su Supabase.",
+        adminLocalWarn: "⚠️ Conto ({email}) aggiornato in locale, verifica la tabella 'comptes_clients' su Supabase.",
+        champsAuthManquants: "Compila indirizzo e-mail e password.",
+        compteCreeOk: "✅ Conto creato con successo! Benvenuto nella tua area clienti.",
+        compteNonCertifie: "Operazione rifiutata: il tuo conto non è ancora certificato.",
+        telBenefManquant: "Inserisci il numero di telefono del beneficiario.",
+        montantInvalide: "Inserisci un importo di bonifico valido.",
+        soldeInsuffisant: "Saldo insufficiente ({solde} disponibili).",
+        erreurVirement: "Errore durante l'avvio del bonifico: ",
+        codeOtpInvalide: "Codice di sicurezza non valido. Convalida non riuscita."
     }
 };
 
@@ -837,10 +945,16 @@ var donneesUtilisateurActuel = null;
 var userSession = null;
 var timerProgression = null;
 var langueActuelle = 'fr';
+var canalTempsReel = null;
 
 function getTexteTraduit(cle) {
     var dico = TRADUCTIONS[langueActuelle] || TRADUCTIONS.fr;
-    return dico[cle] || TRADUCTIONS.fr[cle] || "";
+    if (Object.prototype.hasOwnProperty.call(dico, cle)) return dico[cle];
+    return TRADUCTIONS.fr[cle] || "";
+}
+
+function getLocaleActuelle() {
+    return LOCALES_LANGUE[langueActuelle] || "fr-FR";
 }
 
 function setTexte(id, texte) {
@@ -854,6 +968,13 @@ function setHtml(id, html) {
     var el = document.getElementById(id);
     if (el) {
         el.innerHTML = html;
+    }
+}
+
+function setPlaceholder(id, ph) {
+    var el = document.getElementById(id);
+    if (el) {
+        el.placeholder = ph;
     }
 }
 
@@ -928,12 +1049,25 @@ function traduirePage(langue) {
     setTexte("recu-lbl-tel", getTexteTraduit("recuLblTel"));
     setTexte("recu-sec-montants", getTexteTraduit("recuSecMontants"));
     setTexte("recu-lbl-frais", getTexteTraduit("recuLblFrais"));
-    setTexte("recu-val-frais", getTexteTraduit("recuValFrais"));
     setTexte("recu-lbl-acheminement", getTexteTraduit("recuLblAch"));
     setTexte("recu-val-acheminement", getTexteTraduit("recuValAch"));
     setTexte("recu-lbl-total", getTexteTraduit("recuLblTotal"));
     setTexte("btn-telecharger-recu", getTexteTraduit("btnTelecharger"));
     setTexte("btn-retour-recu", getTexteTraduit("btnRetour"));
+
+    setPlaceholder("auth-nom", getTexteTraduit("phNom"));
+    setPlaceholder("inscr-nom", getTexteTraduit("phNom"));
+    setPlaceholder("admin-target-nom", getTexteTraduit("phNom"));
+    setPlaceholder("auth-user", getTexteTraduit("phEmail"));
+    setPlaceholder("inscr-email", getTexteTraduit("phEmail"));
+    setPlaceholder("admin-target-email", getTexteTraduit("phEmail"));
+    setPlaceholder("inscr-tel", getTexteTraduit("phTel"));
+    setPlaceholder("vir-tel", getTexteTraduit("phTel"));
+    setPlaceholder("vir-nom", getTexteTraduit("phBenef"));
+    setPlaceholder("vir-iban", getTexteTraduit("phIban"));
+
+    var deviseCourante = (donneesUtilisateurActuel && donneesUtilisateurActuel.devise) ? donneesUtilisateurActuel.devise : "€";
+    setTexte("recu-val-frais", formaterMontant(0) + " " + deviseCourante + getTexteTraduit("fraisInclusSuffix"));
 
     if (donneesUtilisateurActuel) {
         var nomAff = obtenirNomReel(donneesUtilisateurActuel.nom, donneesUtilisateurActuel.email);
@@ -972,6 +1106,56 @@ function initialiserSupabase() {
         console.warn("Initialisation Supabase différée:", e);
     }
     return clientSupabase;
+}
+
+function activerTempsReelCompte(email) {
+    var emailClean = normaliserEmail(email);
+    var sb = initialiserSupabase();
+    if (!sb || !emailClean || typeof sb.channel !== 'function') return;
+
+    try {
+        if (canalTempsReel) {
+            sb.removeChannel(canalTempsReel);
+            canalTempsReel = null;
+        }
+        canalTempsReel = sb
+            .channel('compte-' + emailClean)
+            .on(
+                'postgres_changes',
+                {
+                    event: '*',
+                    schema: 'public',
+                    table: TABLE_COMPTES,
+                    filter: 'email=eq.' + emailClean
+                },
+                function(payload) {
+                    var row = payload && payload.new;
+                    if (!row || !donneesUtilisateurActuel) return;
+                    if (normaliserEmail(donneesUtilisateurActuel.email) !== emailClean) return;
+
+                    donneesUtilisateurActuel = {
+                        email: emailClean,
+                        nom: obtenirNomReel(row.nom, emailClean),
+                        telephone: row.telephone || "",
+                        solde: row.solde || "0,00",
+                        devise: row.devise || "€",
+                        autorise: Boolean(row.autorise),
+                        transactions: Array.isArray(row.transactions) ? row.transactions : []
+                    };
+                    try {
+                        localStorage.setItem("compte_" + emailClean, JSON.stringify(donneesUtilisateurActuel));
+                    } catch (e) {}
+
+                    var dash = document.getElementById("ecran-dashboard");
+                    if (dash && dash.style.display === "block") {
+                        connexionReussie();
+                    }
+                }
+            )
+            .subscribe();
+    } catch (e) {
+        console.warn("Temps réel non activé:", e);
+    }
 }
 
 function normaliserEmail(email) {
@@ -1119,7 +1303,7 @@ function changerOnglet(mode) {
 }
 
 function ouvrirEspaceAdminSecurise() {
-    var codeSaisi = prompt("🔒 Sécurité :\nSaisissez le CODE ADMINISTRATEUR :");
+    var codeSaisi = prompt(getTexteTraduit("promptAdmin"));
     if (codeSaisi === null) return;
     if (String(codeSaisi).trim() === CODE_SECRET_ADMIN) {
         var zoneAdmin = document.getElementById("zone-admin-test");
@@ -1134,7 +1318,7 @@ function ouvrirEspaceAdminSecurise() {
             zoneAdmin.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
     } else {
-        alert("❌ Code administrateur incorrect.");
+        alert(getTexteTraduit("codeAdminIncorrect"));
     }
 }
 
@@ -1149,7 +1333,7 @@ async function certifierEtCrediterCompteAdmin() {
     var montantBrut = analyserMontant(getValeur("admin-credit-montant"));
 
     if (!emailCible) {
-        alert("Veuillez saisir l'adresse e-mail du client à certifier.");
+        alert(getTexteTraduit("emailAdminManquant"));
         return;
     }
 
@@ -1187,10 +1371,11 @@ async function certifierEtCrediterCompteAdmin() {
 
     fermerEspaceAdmin();
 
+    var montantComplet = montantFormate + " " + (compteObj.devise || "€");
     if (synchroOk) {
-        alert("✅ Compte (" + emailCible + ") certifié et crédité de " + montantFormate + " " + compteObj.devise + " dans Supabase.");
+        alert(getTexteTraduit("adminOk").replace("{email}", emailCible).replace("{montant}", montantComplet));
     } else {
-        alert("⚠️ Compte (" + emailCible + ") mis à jour localement, mais vérifiez la table 'comptes_clients' sur Supabase.");
+        alert(getTexteTraduit("adminLocalWarn").replace("{email}", emailCible));
     }
 }
 
@@ -1203,7 +1388,7 @@ async function gererAuthentificationOuInscription() {
         var passSaisi = getValeur("auth-pass");
 
         if (!userSaisi || !passSaisi) {
-            alert("Veuillez remplir l'adresse e-mail et le mot de passe.");
+            alert(getTexteTraduit("champsAuthManquants"));
             return;
         }
 
@@ -1220,6 +1405,7 @@ async function gererAuthentificationOuInscription() {
         }
 
         await chargerProfilUtilisateur(userSaisi, nomConnexion);
+        activerTempsReelCompte(userSaisi);
         connexionReussie();
 
     } else {
@@ -1233,7 +1419,7 @@ async function gererAuthentificationOuInscription() {
         var deviseSaisie = getValeur("inscr-devise") || "€";
         
         if (!emailSaisi || !passSaisi) {
-            alert("Veuillez remplir l'e-mail et le mot de passe.");
+            alert(getTexteTraduit("champsAuthManquants"));
             return;
         }
 
@@ -1273,7 +1459,8 @@ async function gererAuthentificationOuInscription() {
             localStorage.setItem("dernier_email_connecte", emailSaisi);
         } catch (e) {}
 
-        alert("✅ Compte créé avec succès ! Bienvenue dans votre espace client.");
+        activerTempsReelCompte(emailSaisi);
+        alert(getTexteTraduit("compteCreeOk"));
         connexionReussie();
     }
 }
@@ -1344,13 +1531,15 @@ function connexionReussie() {
         };
     }
 
+    var deviseCourante = donneesUtilisateurActuel.devise || "€";
     donneesUtilisateurActuel.nom = obtenirNomReel(donneesUtilisateurActuel.nom, donneesUtilisateurActuel.email);
     afficherEcran("ecran-dashboard");
     
     setTexte("client-nom-affiche", donneesUtilisateurActuel.nom);
     setTexte("client-email-affiche", donneesUtilisateurActuel.email || "");
-    setTexte("solde-valeur", (donneesUtilisateurActuel.solde || "0,00") + " " + (donneesUtilisateurActuel.devise || "€"));
-    setTexte("symbole-devise-virement", donneesUtilisateurActuel.devise || "€");
+    setTexte("solde-valeur", (donneesUtilisateurActuel.solde || "0,00") + " " + deviseCourante);
+    setTexte("symbole-devise-virement", deviseCourante);
+    setTexte("recu-val-frais", formaterMontant(0) + " " + deviseCourante + getTexteTraduit("fraisInclusSuffix"));
     
     var banniere = document.getElementById("alerte-autorisation");
     var btnEnvoi = document.getElementById("btn-confirmer-envoi");
@@ -1384,6 +1573,10 @@ function connexionReussie() {
 }
 
 function deconnecterClient() {
+    if (clientSupabase && canalTempsReel && typeof clientSupabase.removeChannel === 'function') {
+        try { clientSupabase.removeChannel(canalTempsReel); } catch (e) {}
+        canalTempsReel = null;
+    }
     userSession = null;
     donneesUtilisateurActuel = null;
     setValeur("auth-pass", "");
@@ -1426,7 +1619,7 @@ function rafraichirHistorique() {
 function lancerTraitementVirement() { 
     try {
         if (!donneesUtilisateurActuel || !donneesUtilisateurActuel.autorise) {
-            alert("Opération refusée : votre compte n'est pas encore certifié.");
+            alert(getTexteTraduit("compteNonCertifie"));
             return;
         }
 
@@ -1438,17 +1631,18 @@ function lancerTraitementVirement() {
         var montantNum = analyserMontant(montantBrutVal);
         var soldeDispoNum = analyserMontant(donneesUtilisateurActuel.solde);
         var deviseActuelle = donneesUtilisateurActuel.devise || "€";
+        var localeCourante = getLocaleActuelle();
         
         if (!telInput) { 
-            alert("Veuillez entrer le numéro de téléphone du bénéficiaire."); 
+            alert(getTexteTraduit("telBenefManquant")); 
             return; 
         }
         if (!montantBrutVal || isNaN(montantNum) || montantNum <= 0) { 
-            alert("Veuillez saisir un montant de virement valide."); 
+            alert(getTexteTraduit("montantInvalide")); 
             return; 
         }
         if (montantNum > soldeDispoNum) {
-            alert("Solde insuffisant (" + formaterMontant(soldeDispoNum) + " " + deviseActuelle + " disponibles).");
+            alert(getTexteTraduit("soldeInsuffisant").replace("{solde}", formaterMontant(soldeDispoNum) + " " + deviseActuelle));
             return;
         }
         
@@ -1457,13 +1651,14 @@ function lancerTraitementVirement() {
 
         var maint = new Date();
         var refTxn = "TXN-" + maint.getFullYear() + "-" + Math.floor(100000 + Math.random() * 900000);
-        var horodatage = maint.toLocaleDateString('fr-FR') + " " + maint.toLocaleTimeString('fr-FR');
+        var horodatage = maint.toLocaleDateString(localeCourante) + " " + maint.toLocaleTimeString(localeCourante);
         var nomEmetteur = obtenirNomReel(donneesUtilisateurActuel.nom, donneesUtilisateurActuel.email);
 
         setTexte("rappel-montant", formaterMontant(montantNum)); 
-        setTexte("recap-nom", nomInput || "Non spécifié"); 
-        setTexte("recap-iban", ibanInput || "Non spécifié"); 
+        setTexte("recap-nom", nomInput || getTexteTraduit("nonSpecifie")); 
+        setTexte("recap-iban", ibanInput || getTexteTraduit("nonSpecifie")); 
         setTexte("recu-benef-tel", (indicatifTel + " " + telInput).trim());
+        setTexte("recu-val-frais", formaterMontant(0) + " " + deviseActuelle + getTexteTraduit("fraisInclusSuffix"));
         setTexte("recap-montant", formaterMontant(montantNum) + " " + deviseActuelle);
         setTexte("recu-emetteur-nom", nomEmetteur);
         setTexte("recu-horodatage", horodatage);
@@ -1472,7 +1667,7 @@ function lancerTraitementVirement() {
         afficherEcran("ecran-chargement");
         executerProgression(); 
     } catch (e) {
-        alert("Erreur lors de l'initiation du virement : " + (e && e.message ? e.message : e));
+        alert(getTexteTraduit("erreurVirement") + (e && e.message ? e.message : e));
     }
 }
 
@@ -1533,11 +1728,12 @@ async function finaliserTransaction() {
     var codeInput = getValeur("code-otp").trim(); 
     
     if (codeInput === CODE_SECRET_VIREMENT) {
-        var destinataire = getValeur("vir-nom").trim() || "Bénéficiaire";
+        var destinataire = getValeur("vir-nom").trim() || getTexteTraduit("nonSpecifie");
         var montantVirement = analyserMontant(getValeur("vir-montant"));
         var soldeActuelNum = analyserMontant(donneesUtilisateurActuel.solde);
         var nouveauSolde = Math.max(0, soldeActuelNum - montantVirement);
         var nouveauSoldeFormate = formaterMontant(nouveauSolde);
+        var deviseCourante = donneesUtilisateurActuel.devise || "€";
 
         donneesUtilisateurActuel.solde = nouveauSoldeFormate;
 
@@ -1546,9 +1742,9 @@ async function finaliserTransaction() {
         }
 
         donneesUtilisateurActuel.transactions.unshift({
-            titre: "Virement à " + destinataire,
-            date: new Date().toLocaleDateString('fr-FR'),
-            montant: "-" + formaterMontant(montantVirement) + " " + (donneesUtilisateurActuel.devise || "€"),
+            titre: getTexteTraduit("virementPrefix") + destinataire,
+            date: new Date().toLocaleDateString(getLocaleActuelle()),
+            montant: "-" + formaterMontant(montantVirement) + " " + deviseCourante,
             classe: "negatif"
         });
 
@@ -1575,7 +1771,7 @@ async function finaliserTransaction() {
 
         afficherEcran("ecran-succes");
     } else {
-        alert("Code de sécurité non valide. Échec de validation.");
+        alert(getTexteTraduit("codeOtpInvalide"));
     }
 }
 
@@ -1600,6 +1796,19 @@ window.addEventListener("DOMContentLoaded", function() {
     }
     changerOnglet('connexion');
     afficherEcran("ecran-authentification");
+});
+
+document.addEventListener("visibilitychange", async function() {
+    if (!document.hidden && donneesUtilisateurActuel && donneesUtilisateurActuel.email) {
+        var maj = await lireCompteSupabase(donneesUtilisateurActuel.email);
+        if (maj) {
+            donneesUtilisateurActuel = maj;
+            var dash = document.getElementById("ecran-dashboard");
+            if (dash && dash.style.display === "block") {
+                connexionReussie();
+            }
+        }
+    }
 });
 </script>
 </body>
