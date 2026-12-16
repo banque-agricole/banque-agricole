@@ -19,24 +19,25 @@
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); 
-            flex-wrap: nowrap;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+            gap: 12px;
         }
-        .logo-banque { font-size: 24px; font-weight: 800; letter-spacing: 1.5px; color: #ffffff; text-decoration: none; white-space: nowrap; }
+        .logo-banque { font-size: 23px; font-weight: 800; letter-spacing: 1px; color: #ffffff; text-decoration: none; white-space: nowrap; }
         .logo-banque span { color: #10b981; }
         
         .header-droite { 
             display: flex; 
             align-items: center; 
-            gap: 15px; 
-            flex-shrink: 0;
+            gap: 10px; 
+            flex-wrap: wrap;
+            justify-content: flex-end;
         }
         .select-langue { 
             background-color: #1e293b; 
             color: #ffffff; 
             border: 1px solid #475569; 
-            padding: 6px 12px; 
-            border-radius: 6px; 
+            padding: 7px 12px; 
+            border-radius: 8px; 
             font-size: 13px; 
             cursor: pointer; 
             outline: none; 
@@ -46,109 +47,122 @@
             display: flex; 
             align-items: center; 
             gap: 8px; 
-            font-size: 13px; 
+            font-size: 12px; 
             background-color: #1e293b; 
-            padding: 8px 16px; 
+            padding: 8px 14px; 
             border-radius: 20px; 
             color: #10b981; 
             font-weight: 600; 
             white-space: nowrap;
         }
+        .btn-deconnexion {
+            display: none;
+            background-color: #ef4444;
+            color: #ffffff;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-deconnexion:hover { background-color: #dc2626; }
         .point-vert { width: 8px; height: 8px; background-color: #10b981; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #10b981; }
         
-        main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 40px 5%; }
-        .card { background: #ffffff; border-radius: 16px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05); width: 100%; max-width: 900px; overflow: hidden; }
-        #ecran-authentification { display: flex; min-height: 550px; }
+        main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 30px 5%; }
+        .card { background: #ffffff; border-radius: 16px; box-shadow: 0 15px 35px rgba(15, 23, 42, 0.07); width: 100%; max-width: 920px; overflow: hidden; border: 1px solid #e2e8f0; }
+        #ecran-authentification { display: flex; min-height: 540px; }
         .auth-visuel { flex: 1; background: linear-gradient(135deg, #0f172a 0%, #065f46 100%); color: white; padding: 40px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
-        .svg-icon { width: 100px; height: 100px; margin-bottom: 25px; fill: #10b981; filter: drop-shadow(0px 8px 16px rgba(0,0,0,0.2)); }
-        .auth-visuel h3 { font-size: 24px; margin-bottom: 15px; }
-        .auth-visuel p { color: #94a3b8; font-size: 14px; line-height: 1.6; }
-        .auth-formulaire { flex: 1; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
-        .auth-onglets { display: flex; gap: 20px; margin-bottom: 30px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; }
-        .onglet { font-size: 16px; font-weight: 600; color: #94a3b8; cursor: pointer; border: none; background: none; padding-bottom: 10px; position: relative; }
+        .svg-icon { width: 92px; height: 92px; margin-bottom: 22px; fill: #10b981; filter: drop-shadow(0px 8px 16px rgba(0,0,0,0.2)); }
+        .auth-visuel h3 { font-size: 24px; margin-bottom: 12px; }
+        .auth-visuel p { color: #cbd5e1; font-size: 14px; line-height: 1.6; }
+        .auth-formulaire { flex: 1; padding: 36px; display: flex; flex-direction: column; justify-content: center; }
+        .auth-onglets { display: flex; gap: 22px; margin-bottom: 26px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; }
+        .onglet { font-size: 15px; font-weight: 700; color: #94a3b8; cursor: pointer; border: none; background: none; padding-bottom: 8px; position: relative; }
         .onglet.actif { color: #10b981; }
         .onglet.actif::after { content: ''; position: absolute; bottom: -12px; left: 0; width: 100%; height: 3px; background-color: #10b981; border-radius: 2px; }
-        .form-groupe { margin-bottom: 20px; }
-        label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
-        input, select { width: 100%; padding: 12px 16px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background-color: #f8fafc; transition: all 0.2s; }
-        input:focus, select:focus { border-color: #10b981; background-color: #ffffff; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
+        .form-groupe { margin-bottom: 18px; }
+        label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.5px; }
+        input, select { width: 100%; padding: 12px 15px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; background-color: #f8fafc; transition: all 0.2s; color: #0f172a; }
+        input:focus, select:focus { border-color: #10b981; background-color: #ffffff; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); }
         
         .phone-input-container { display: flex; gap: 8px; }
-        .phone-indicatif { width: 42%; min-width: 130px; }
+        .phone-indicatif { width: 42%; min-width: 125px; }
         .phone-num { flex: 1; }
 
-        .btn-primaire { background-color: #10b981; color: white; border: none; padding: 14px; font-size: 16px; font-weight: 600; border-radius: 8px; cursor: pointer; width: 100%; transition: background 0.2s; margin-top: 10px; }
+        .btn-primaire { background-color: #10b981; color: white; border: none; padding: 14px; font-size: 15px; font-weight: 700; border-radius: 8px; cursor: pointer; width: 100%; transition: background 0.2s; margin-top: 8px; }
         .btn-primaire:hover { background-color: #059669; }
-        .btn-secondary-admin { background-color: #334155; color: #ffffff; border: none; padding: 10px; font-size: 13px; font-weight: 600; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 20px; transition: background 0.2s; }
+        .btn-secondaire { background-color: #e2e8f0; color: #1e293b; border: none; padding: 12px 16px; font-size: 14px; font-weight: 700; border-radius: 8px; cursor: pointer; transition: background 0.2s; margin-top: 8px; }
+        .btn-secondaire:hover { background-color: #cbd5e1; }
+        .btn-secondary-admin { background-color: #334155; color: #ffffff; border: none; padding: 11px; font-size: 13px; font-weight: 600; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 16px; transition: background 0.2s; }
         .btn-secondary-admin:hover { background-color: #1e293b; }
-        .banniere-autorisation { background-color: #fffbeb; border: 1px solid #fef3c7; border-left: 5px solid #f59e0b; color: #b45309; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: none; font-size: 14px; font-weight: 500; }
-        .zone-admin-simul { background-color: #f1f5f9; padding: 25px; border-radius: 12px; text-align: left; margin: 20px; border: 2px dashed #cbd5e1; display: none; }
-        #ecran-dashboard { display: none; padding: 40px; }
-        .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .banniere-autorisation { background-color: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #f59e0b; color: #92400e; padding: 15px; border-radius: 8px; margin-bottom: 22px; display: none; font-size: 14px; font-weight: 500; }
+        .zone-admin-simul { background-color: #f1f5f9; padding: 24px; border-radius: 12px; text-align: left; margin: 20px; border: 2px dashed #94a3b8; display: none; }
+        #ecran-dashboard { display: none; padding: 36px; }
+        .entete-client { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+        .badge-statut-compte { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 20px; }
+        .badge-certifie { background-color: #dcfce7; color: #166534; }
+        .badge-attente { background-color: #fef3c7; color: #92400e; }
+        .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
         
         @media (max-width: 768px) { 
-            header { flex-direction: column; gap: 12px; text-align: center; } 
+            header { flex-direction: column; gap: 10px; text-align: center; } 
             .dashboard-grid { grid-template-columns: 1fr; } 
             #ecran-authentification { flex-direction: column; } 
-            .header-droite { gap: 10px; justify-content: center; } 
+            .header-droite { justify-content: center; } 
+            .auth-formulaire, #ecran-dashboard { padding: 24px 18px; }
         }
 
-        .carte-solde { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; padding: 25px; border-radius: 12px; margin-bottom: 25px; position: relative; overflow: hidden; }
-        .carte-solde h4 { font-size: 14px; color: #94a3b8; text-transform: uppercase; margin-bottom: 10px; }
-        .montant-solde { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; }
-        .historique-titre { font-size: 16px; font-weight: 700; margin-bottom: 15px; color: #0f172a; }
+        .carte-solde { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; padding: 24px; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 10px 20px rgba(15, 23, 42, 0.15); }
+        .carte-solde h4 { font-size: 13px; color: #94a3b8; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+        .montant-solde { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; }
+        .historique-titre { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: #0f172a; }
         .liste-transactions { list-style: none; }
         .transaction-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
         .trans-info h5 { font-size: 14px; color: #1e293b; }
         .trans-info span { font-size: 12px; color: #64748b; }
-        .trans-montant { font-size: 14px; font-weight: 600; }
+        .trans-montant { font-size: 14px; font-weight: 700; }
         .trans-montant.negatif { color: #ef4444; } .trans-montant.positif { color: #10b981; }
-        #ecran-chargement { display: none; text-align: center; padding: 60px 40px; max-width: 500px; margin: 0 auto; }
-        .spinner { width: 65px; height: 65px; border: 6px solid #f1f5f9; border-top: 6px solid #10b981; border-radius: 50%; margin: 0 auto 30px; animation: spin 1s linear infinite; }
+        #ecran-chargement { display: none; text-align: center; padding: 55px 30px; max-width: 500px; margin: 0 auto; }
+        .spinner { width: 62px; height: 62px; border: 6px solid #f1f5f9; border-top: 6px solid #10b981; border-radius: 50%; margin: 0 auto 25px; animation: spin 1s linear infinite; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        .barre-conteneur { background-color: #e2e8f0; border-radius: 20px; height: 12px; width: 100%; margin: 25px 0; overflow: hidden; }
-        .barre-interne { background-color: #10b981; height: 100%; width: 0%; transition: width 0.4s ease-out; }
-        .pourcentage-texte { font-size: 36px; font-weight: 800; color: #0f172a; }
-        #ecran-code { display: none; text-align: center; padding: 50px 40px; max-width: 450px; margin: 0 auto; }
-        .input-code { width: 80%; padding: 14px; font-size: 24px; letter-spacing: 8px; text-align: center; border: 2px solid #cbd5e1; border-radius: 8px; margin: 25px 0; font-weight: bold; outline: none; }
+        .barre-conteneur { background-color: #e2e8f0; border-radius: 20px; height: 12px; width: 100%; margin: 22px 0; overflow: hidden; }
+        .barre-interne { background-color: #10b981; height: 100%; width: 0%; transition: width 0.3s ease-out; }
+        .pourcentage-texte { font-size: 34px; font-weight: 800; color: #0f172a; }
+        #ecran-code { display: none; text-align: center; padding: 45px 30px; max-width: 460px; margin: 0 auto; }
+        .input-code { width: 80%; padding: 14px; font-size: 24px; letter-spacing: 8px; text-align: center; border: 2px solid #cbd5e1; border-radius: 8px; margin: 20px 0; font-weight: bold; outline: none; }
         .input-code:focus { border-color: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
-        .info-texte { color: #64748b; font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
-        #ecran-succes { display: none; text-align: center; padding: 40px; max-width: 650px; margin: 0 auto; }
-        .icon-succes-cadre { width: 80px; height: 80px; background-color: #ecfdf5; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px; box-shadow: 0 10px 20px rgba(16, 185, 129, 0.1); }
-        .svg-handshake { width: 50px; height: 50px; fill: #10b981; }
+        .info-texte { color: #64748b; font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
+        #ecran-succes { display: none; text-align: center; padding: 36px 28px; max-width: 650px; margin: 0 auto; }
+        .icon-succes-cadre { width: 76px; height: 76px; background-color: #ecfdf5; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 18px; }
+        .svg-handshake { width: 46px; height: 46px; fill: #10b981; }
         .titre-succes { color: #10b981; font-size: 24px; font-weight: 800; margin-bottom: 8px; }
         .badge-confiance { background-color: #f1f5f9; color: #475569; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 30px; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 20px; }
 
-        .recu-pdf-box { background-color: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 30px; text-align: left; margin-bottom: 25px; font-size: 13px; color: #0f172a; position: relative; }
-        .recu-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #10b981; padding-bottom: 15px; margin-bottom: 20px; }
+        .recu-pdf-box { background-color: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 26px; text-align: left; margin-bottom: 22px; font-size: 13px; color: #0f172a; }
+        .recu-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #10b981; padding-bottom: 14px; margin-bottom: 18px; }
         .recu-logo { font-size: 20px; font-weight: 800; color: #0f172a; }
         .recu-logo span { color: #10b981; }
         .recu-titre-doc { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #64748b; font-weight: 700; text-align: right; }
-        .recu-section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #10b981; margin: 15px 0 8px 0; letter-spacing: 0.5px; border-bottom: 1px solid #f1f5f9; padding-bottom: 4px; }
+        .recu-section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #10b981; margin: 14px 0 8px 0; letter-spacing: 0.5px; border-bottom: 1px solid #f1f5f9; padding-bottom: 4px; }
         .recap-ligne { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; }
         .recap-label { color: #64748b; font-weight: 500; }
         .recap-valeur { font-weight: 600; color: #0f172a; }
         .recap-valeur.montant-final { color: #10b981; font-size: 20px; font-weight: 800; } 
-        .recu-footer-stamp { text-align: center; margin-top: 25px; padding-top: 15px; border-top: 1px dashed #cbd5e1; font-size: 11px; color: #94a3b8; }
+        .recu-footer-stamp { text-align: center; margin-top: 22px; padding-top: 14px; border-top: 1px dashed #cbd5e1; font-size: 11px; color: #94a3b8; }
 
         @media print {
             body * { visibility: hidden; }
             #recu-bancaire-imprimable, #recu-bancaire-imprimable * { visibility: visible; }
-            #recu-bancaire-imprimable {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                border: none;
-                padding: 20px;
-            }
+            #recu-bancaire-imprimable { position: absolute; left: 0; top: 0; width: 100%; border: none; padding: 20px; }
         }
     </style>
 </head>
 <body>
 
 <header> 
-    <a href="#" class="logo-banque"><span>Micro</span>finance</a> 
+    <a href="#" class="logo-banque" onclick="retourAccueil(); return false;"><span>Micro</span>finance</a> 
     <div class="header-droite"> 
         <select class="select-langue" id="select-langue"> 
             <option value="fr">🇫🇷 Français</option> 
@@ -160,7 +174,8 @@
         <div class="statut-badge"> 
             <span class="point-vert"></span> 
             <span id="txt-statut-ssl">Protection SSL Active</span> 
-        </div> 
+        </div>
+        <button type="button" class="btn-deconnexion" id="btn-deconnexion" onclick="deconnecterClient()">Déconnexion</button>
     </div>
 </header>
 
@@ -168,18 +183,22 @@
     <div class="card">
         <!-- PANNEAU ADMINISTRATEUR -->
         <div id="zone-admin-test" class="zone-admin-simul">
-            <h4 style="color: #0f172a; font-size: 16px; margin-bottom: 15px; font-weight: 700;">⚙️ Panneau d'Administration - Certification & Crédit</h4>
+            <h4 id="admin-titre" style="color: #0f172a; font-size: 16px; margin-bottom: 15px; font-weight: 700;">⚙️ Panneau d'Administration - Certification & Crédit</h4>
             <div class="form-groupe">
-                <label>Adresse E-mail du client à certifier :</label>
+                <label id="lbl-admin-email">Adresse E-mail du client à certifier :</label>
                 <input type="email" id="admin-target-email" placeholder="Ex: client@exemple.com">
             </div>
             <div class="form-groupe">
-                <label>Montant à créditer au client :</label>
+                <label id="lbl-admin-nom">Nom complet de la personne (optionnel) :</label>
+                <input type="text" id="admin-target-nom" placeholder="Ex: Jean Durand">
+            </div>
+            <div class="form-groupe">
+                <label id="lbl-admin-montant">Montant à créditer au client :</label>
                 <input type="number" id="admin-credit-montant" value="5000">
             </div>
-            <div style="display: flex; gap: 10px;">
-                <button class="btn-primaire" style="background-color: #f59e0b; padding: 12px;" onclick="certifierEtCrediterCompteAdmin()">Certifier & Créditer le compte</button>
-                <button class="btn-primaire" style="background-color: #64748b; padding: 12px; width: auto;" onclick="fermerEspaceAdmin()">Fermer</button>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn-primaire" id="btn-admin-certifier" style="background-color: #f59e0b; padding: 12px; flex: 1;" onclick="certifierEtCrediterCompteAdmin()">Certifier & Créditer le compte</button>
+                <button type="button" class="btn-primaire" id="btn-admin-fermer" style="background-color: #64748b; padding: 12px; width: auto;" onclick="fermerEspaceAdmin()">Fermer</button>
             </div>
         </div>
 
@@ -189,23 +208,27 @@
                 <svg class="svg-icon" viewBox="0 0 24 24"> 
                     <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/> 
                 </svg> 
-                <h3>Votre argent, parfaitement sécurisé</h3> 
-                <p>Accédez à des virements internationaux instantanés et gérez votre patrimoine en toute simplicité avec notre infrastructure chiffrée.</p> 
+                <h3 id="visuel-titre">Votre argent, parfaitement sécurisé</h3> 
+                <p id="visuel-texte">Accédez à des virements internationaux instantanés et gérez votre patrimoine en toute simplicité avec notre infrastructure chiffrée.</p> 
             </div> 
             <div class="auth-formulaire"> 
                 <div class="auth-onglets"> 
-                    <button class="onglet actif" id="tab-connexion" onclick="changerOnglet('connexion')">Se connecter</button> 
-                    <button class="onglet" id="tab-inscription" onclick="changerOnglet('inscription')">Ouvrir un compte</button> 
+                    <button type="button" class="onglet actif" id="tab-connexion" onclick="changerOnglet('connexion')">Se connecter</button> 
+                    <button type="button" class="onglet" id="tab-inscription" onclick="changerOnglet('inscription')">Ouvrir un compte</button> 
                 </div>
                 
                 <!-- BLOC CONNEXION -->
                 <div id="bloc-connexion">
                     <div class="form-groupe">
-                        <label>Adresse Email</label>
+                        <label id="lbl-auth-nom">Nom complet du titulaire</label>
+                        <input type="text" id="auth-nom" placeholder="Ex: Jean Durand">
+                    </div>
+                    <div class="form-groupe">
+                        <label id="lbl-auth-email">Adresse Email</label>
                         <input type="email" id="auth-user" placeholder="nom@exemple.com">
                     </div>
                     <div class="form-groupe">
-                        <label>Mot de passe</label>
+                        <label id="lbl-auth-pass">Mot de passe</label>
                         <input type="password" id="auth-pass" placeholder="••••••••">
                     </div>
                 </div>
@@ -213,11 +236,11 @@
                 <!-- BLOC INSCRIPTION -->
                 <div id="bloc-inscription" style="display: none;">
                     <div class="form-groupe">
-                        <label>Nom complet / Raison Sociale</label>
+                        <label id="lbl-inscr-nom">Nom complet / Raison Sociale</label>
                         <input type="text" id="inscr-nom" placeholder="Ex: Jean Durand">
                     </div>
                     <div class="form-groupe">
-                        <label>N° Téléphone</label>
+                        <label id="lbl-inscr-tel">N° Téléphone</label>
                         <div class="phone-input-container">
                             <select class="phone-indicatif" id="inscr-indicatif">
                                 <option value="+33">🇫🇷 +33 (FR)</option>
@@ -236,28 +259,36 @@
                         </div>
                     </div>
                     <div class="form-groupe">
-                        <label>Adresse Email Professionnelle</label>
+                        <label id="lbl-inscr-email">Adresse Email Professionnelle</label>
                         <input type="email" id="inscr-email" placeholder="Ex: nom@exemple.com">
                     </div>
                     <div class="form-groupe">
-                        <label>Définir un mot de passe sécurisé</label>
+                        <label id="lbl-inscr-pass">Définir un mot de passe sécurisé</label>
                         <input type="password" id="inscr-pass" placeholder="••••••••">
                     </div>
                     <div class="form-groupe">
-                        <label>Devise principale du compte</label>
+                        <label id="lbl-inscr-devise">Devise principale du compte</label>
                         <select id="inscr-devise"><option value="€">Euro (€)</option><option value="$">Dollar ($)</option></select>
                     </div>
                 </div>
 
-                <button class="btn-primaire" id="btn-auth-action" onclick="gererAuthentificationOuInscription()">Accéder à mon espace</button> 
+                <button type="button" class="btn-primaire" id="btn-auth-action" onclick="gererAuthentificationOuInscription()">Accéder à mon espace</button> 
                 
                 <!-- BOUTON ADMIN EN BAS DU FORMULAIRE -->
-                <button class="btn-secondary-admin" onclick="ouvrirEspaceAdminSecurise()">🔧 Espace Admin (Certification)</button>
+                <button type="button" class="btn-secondary-admin" id="btn-ouvrir-admin" onclick="ouvrirEspaceAdminSecurise()">🔧 Espace Admin (Certification)</button>
             </div> 
         </div>
 
         <!-- ÉCRAN 2 : DASHBOARD --> 
         <div id="ecran-dashboard"> 
+            <div class="entete-client">
+                <div>
+                    <div style="font-size: 16px; font-weight: 800; color: #0f172a;" id="client-nom-affiche">Titulaire du compte</div>
+                    <div style="font-size: 12px; color: #64748b;" id="client-email-affiche"></div>
+                </div>
+                <span class="badge-statut-compte badge-attente" id="badge-statut-compte">⏳ En attente de certification</span>
+            </div>
+
             <div class="banniere-autorisation" id="alerte-autorisation">
                 ⚠️ <strong>Compte Suspendu / En attente :</strong> Votre demande d'ouverture de compte est en cours de traitement. L'initiation de virement externe requiert l'autorisation manuelle d'un administrateur.
             </div>
@@ -265,27 +296,26 @@
             <div class="dashboard-grid"> 
                 <div> 
                     <div class="carte-solde"> 
-                        <h4>Solde Disponible</h4> 
+                        <h4 id="lbl-solde-dispo">Solde Disponible</h4> 
                         <div class="montant-solde" id="solde-valeur">0,00 €</div> 
-                        <p style="font-size: 12px; color: #94a3b8; margin-top: 5px;">Compte Courant Principal N° 4590-XXXX</p> 
+                        <p id="txt-compte-principal" style="font-size: 12px; color: #94a3b8; margin-top: 6px;">Compte Courant Principal N° 4590-XXXX</p> 
                     </div>
-                    <h4 class="historique-titre">Dernières opérations</h4> 
-                    
+                    <h4 class="historique-titre" id="lbl-dernieres-ops">Dernières opérations</h4> 
                     <ul class="liste-transactions" id="conteneur-transactions-dynamique"></ul> 
                 </div>
                 <div> 
-                    <h3 style="margin-bottom: 5px; font-size: 18px;">Initier un nouveau virement</h3> 
-                    <p class="info-texte" style="margin-bottom: 20px;">Transférez vos fonds de manière sécurisée vers n'importe quelle institution financière mondiale.</p> 
+                    <h3 id="titre-nouveau-virement" style="margin-bottom: 5px; font-size: 18px;">Initier un nouveau virement</h3> 
+                    <p class="info-texte" id="desc-nouveau-virement" style="margin-bottom: 20px;">Transférez vos fonds de manière sécurisée vers n'importe quelle institution financière mondiale.</p> 
                     <div class="form-groupe"> 
-                        <label>Bénéficiaire (Nom complet)</label> 
+                        <label id="lbl-vir-nom">Bénéficiaire (Nom complet)</label> 
                         <input type="text" id="vir-nom" placeholder="Ex: Cabinet Technique Durand"> 
                     </div>
                     <div class="form-groupe"> 
-                        <label>IBAN / Numéro de compte destinataire</label> 
+                        <label id="lbl-vir-iban">IBAN / Numéro de compte destinataire</label> 
                         <input type="text" id="vir-iban" placeholder="FR76 3000 6000 1234..."> 
                     </div>
                     <div class="form-groupe"> 
-                        <label>N° Téléphone du Bénéficiaire</label> 
+                        <label id="lbl-vir-tel">N° Téléphone du Bénéficiaire</label> 
                         <div class="phone-input-container">
                             <select class="phone-indicatif" id="vir-indicatif">
                                 <option value="+33">🇫🇷 +33</option>
@@ -304,13 +334,13 @@
                         </div>
                     </div>
                     <div class="form-groupe"> 
-                        <label>Montant de l'envoi</label> 
+                        <label id="lbl-vir-montant">Montant de l'envoi</label> 
                         <div style="position: relative;"> 
-                            <input type="number" id="vir-montant" placeholder="0.00"> 
+                            <input type="number" id="vir-montant" placeholder="0.00" step="0.01" min="0.01"> 
                             <span id="symbole-devise-virement" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-weight: bold; color: #64748b;">€</span> 
                         </div> 
                     </div>
-                    <button class="btn-primaire" id="btn-confirmer-envoi" onclick="lancerTraitementVirement()">Confirmer et envoyer les fonds</button> 
+                    <button type="button" class="btn-primaire" id="btn-confirmer-envoi" onclick="lancerTraitementVirement()">Confirmer et envoyer les fonds</button> 
                 </div>
             </div> 
         </div>
@@ -330,10 +360,11 @@
             <svg class="svg-icon" style="fill: #10b981; width: 80px; height: 80px;" viewBox="0 0 24 24"> 
                 <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/> 
             </svg> 
-            <h2>Clé Interne d'Autorisation Requise</h2> 
-            <p class="info-texte">Le transfert est suspendu à 99%. Veuillez insérer le code de sécurité obligatoire transmis par votre conseiller pour valider l'envoi de <span id="rappel-montant" style="font-weight: bold; color: #0f172a;">0</span> <span class="devise-recap">€</span>.</p> 
+            <h2 id="otp-titre">Clé Interne d'Autorisation Requise</h2> 
+            <p class="info-texte" id="otp-desc">Le transfert est suspendu à 99%. Veuillez insérer le code de sécurité obligatoire transmis par votre conseiller pour valider l'envoi de <span id="rappel-montant" style="font-weight: bold; color: #0f172a;">0</span> <span class="devise-recap">€</span>.</p> 
             <input type="text" class="input-code" id="code-otp" placeholder="XXXXXX" maxlength="6"> 
-            <button class="btn-primaire" onclick="finaliserTransaction()">Valider définitivement l'opération</button> 
+            <button type="button" class="btn-primaire" id="btn-valider-otp" onclick="finaliserTransaction()">Valider définitivement l'opération</button> 
+            <button type="button" class="btn-secondaire" id="btn-annuler-otp" style="width: 100%; margin-top: 10px;" onclick="annulerCodeOtp()">Annuler et revenir au tableau de bord</button>
         </div> 
         
         <!-- ÉCRAN 5 : SUCCÈS AVEC REÇU COMPLET --> 
@@ -343,82 +374,82 @@
                     <path d="M22.09 10.12l-2.45-2.45a2.53 2.53 0 0 0-3.58 0l-1.92 1.92-2.31-2.31a2.53 2.53 0 0 0-3.58 0L3.18 12.3a2.53 2.53 0 0 0 0 3.58l2.45 2.45a2.53 2.53 0 0 0 3.58 0l1.92-1.92 2.31 2.31a2.53 2.53 0 0 0 3.58 0l5.07-5.02a2.53 2.53 0 0 0 0-3.58zM8.34 17.45l-4.28-4.27a.76.76 0 0 1 0-1.07l1.07-1.07.54.54a1.26 1.26 0 0 0 1.78 0 1.26 1.26 0 0 0 0-1.78l-.54-.54 1.07-1.07a.76.76 0 0 1 1.07 0l4.28 4.27a.76.76 0 0 1 0 1.07l-4.28 4.27a.77.77 0 0 1-1.07 0zm11.23-4.27l-4.28 4.28a.76.76 0 0 1-1.07 0l-2.31-2.31 1.39-1.39a1.26 1.26 0 0 0 0-1.78 1.26 1.26 0 0 0-1.78 0l-1.39 1.39-1.07-1.07a.76.76 0 0 1 0-1.07l4.28-4.28a.76.76 0 0 1 1.07 0l4.28 4.28a.76.76 0 0 1 0 1.07z"/> 
                 </svg> 
             </div> 
-            <h2 class="titre-succes">Transfert Exécuté avec Succès</h2> 
-            <p class="info-texte">Les fonds ont été chiffrés et transmis au réseau de compensation avec succès.</p> 
+            <h2 class="titre-succes" id="succes-titre">Transfert Exécuté avec Succès</h2> 
+            <p class="info-texte" id="succes-desc">Les fonds ont été chiffrés et transmis au réseau de compensation avec succès.</p> 
             <div class="badge-confiance"> 
                 <span class="point-vert"></span> 
-                <span>Transaction certifiée et enregistrée de manière irréversible</span> 
+                <span id="succes-badge">Transaction certifiée et enregistrée de manière irréversible</span> 
             </div>
 
             <div class="recu-pdf-box" id="recu-bancaire-imprimable">
                 <div class="recu-header">
                     <div class="recu-logo"><span>Micro</span>finance</div>
                     <div class="recu-titre-doc">
-                        Récépissé Officiel de Virement<br>
-                        <span style="font-size: 10px; color: #10b981;">● TRANSACTION EXÉCUTÉE</span>
+                        <span id="recu-titre-officiel">Récépissé Officiel de Virement</span><br>
+                        <span id="recu-statut-exec" style="font-size: 10px; color: #10b981;">● TRANSACTION EXÉCUTÉE</span>
                     </div>
                 </div>
 
                 <div class="recap-ligne">
-                    <span class="recap-label">Référence Transaction :</span>
+                    <span class="recap-label" id="recu-lbl-ref">Référence Transaction :</span>
                     <span class="recap-valeur" id="recu-ref-num">TXN-2026-000000</span>
                 </div>
                 <div class="recap-ligne">
-                    <span class="recap-label">Date & Heure :</span>
+                    <span class="recap-label" id="recu-lbl-date">Date & Heure :</span>
                     <span class="recap-valeur" id="recu-horodatage">--/--/---- --:--</span>
                 </div>
 
-                <div class="recu-section-title">Informations Donneur d'Ordre (Émetteur)</div>
+                <div class="recu-section-title" id="recu-sec-emetteur">Informations Donneur d'Ordre (Émetteur)</div>
                 <div class="recap-ligne">
-                    <span class="recap-label">Nom du Client :</span>
-                    <span class="recap-valeur" id="recu-emetteur-nom">--</span>
+                    <span class="recap-label" id="recu-lbl-client">Nom du Client :</span>
+                    <span class="recap-valeur" id="recu-emetteur-nom">Titulaire du compte</span>
                 </div>
                 <div class="recap-ligne">
-                    <span class="recap-label">Établissement Émetteur :</span>
+                    <span class="recap-label" id="recu-lbl-etab">Établissement Émetteur :</span>
                     <span class="recap-valeur">Microfinance International</span>
                 </div>
                 <div class="recap-ligne">
-                    <span class="recap-label">Compte Débiteur :</span>
-                    <span class="recap-valeur">Compte Courant Principal N° 4590-XXXX</span>
+                    <span class="recap-label" id="recu-lbl-compte">Compte Débiteur :</span>
+                    <span class="recap-valeur" id="recu-val-compte">Compte Courant Principal N° 4590-XXXX</span>
                 </div>
 
-                <div class="recu-section-title">Informations Bénéficiaire</div>
+                <div class="recu-section-title" id="recu-sec-benef">Informations Bénéficiaire</div>
                 <div class="recap-ligne">
-                    <span class="recap-label">Bénéficiaire :</span>
+                    <span class="recap-label" id="recu-lbl-benef">Bénéficiaire :</span>
                     <span class="recap-valeur" id="recap-nom">Non spécifié</span>
                 </div>
                 <div class="recap-ligne">
-                    <span class="recap-label">IBAN / N° de compte :</span>
+                    <span class="recap-label" id="recu-lbl-iban">IBAN / N° de compte :</span>
                     <span class="recap-valeur" id="recap-iban">Non spécifié</span>
                 </div>
                 <div class="recap-ligne">
-                    <span class="recap-label">Téléphone Bénéficiaire :</span>
+                    <span class="recap-label" id="recu-lbl-tel">Téléphone Bénéficiaire :</span>
                     <span class="recap-valeur" id="recu-benef-tel">Non spécifié</span>
                 </div>
 
-                <div class="recu-section-title">Détails Réglementaires et Montants</div>
+                <div class="recu-section-title" id="recu-sec-montants">Détails Réglementaires et Montants</div>
                 <div class="recap-ligne">
-                    <span class="recap-label">Frais d'émission interbancaire :</span>
-                    <span class="recap-valeur" style="color: #10b981;">0,00 € (Inclus)</span>
+                    <span class="recap-label" id="recu-lbl-frais">Frais d'émission interbancaire :</span>
+                    <span class="recap-valeur" id="recu-val-frais" style="color: #10b981;">0,00 € (Inclus)</span>
                 </div>
                 <div class="recap-ligne">
-                    <span class="recap-label">Statut d'acheminement :</span>
-                    <span class="recap-valeur" style="color: #10b981;">Validé & Chiffré SSL</span>
+                    <span class="recap-label" id="recu-lbl-acheminement">Statut d'acheminement :</span>
+                    <span class="recap-valeur" id="recu-val-acheminement" style="color: #10b981;">Validé & Chiffré SSL</span>
                 </div>
                 <div class="recap-ligne" style="margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1;">
-                    <span class="recap-label" style="font-size: 15px; font-weight: bold; color: #0f172a;">Montant Total Débité :</span>
+                    <span class="recap-label" id="recu-lbl-total" style="font-size: 15px; font-weight: bold; color: #0f172a;">Montant Total Débité :</span>
                     <span class="recap-valeur montant-final" id="recap-montant">0,00 €</span>
                 </div>
 
-                <div class="recu-footer-stamp">
+                <div class="recu-footer-stamp" id="recu-pied">
                     Ce document atteste l'exécution ferme et définitive de l'ordre de virement susmentionné.<br>
                     <strong>Microfinance</strong> - Infrastructure Sécurisée International SWIFT/SEPA.
                 </div>
             </div>
 
-            <div style="display: flex; gap: 12px;">
-                <button class="btn-primaire" style="background-color: #10b981;" onclick="telechargerRecuPDF()">📥 Télécharger / Imprimer le reçu (PDF)</button>
-                <button class="btn-primaire" style="background-color: #0f172a; width: 40%;" onclick="retourTableauDeBord()">Retour</button>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <button type="button" class="btn-primaire" id="btn-telecharger-recu" style="background-color: #10b981; flex: 1;" onclick="telechargerRecuPDF()">📥 Télécharger / Imprimer le reçu (PDF)</button>
+                <button type="button" class="btn-primaire" id="btn-retour-recu" style="background-color: #0f172a; width: auto; padding-left: 24px; padding-right: 24px;" onclick="retourTableauDeBord()">Retour</button>
             </div>
         </div>
     </div>
@@ -432,38 +463,576 @@ const TABLE_COMPTES = "comptes_clients";
 const SUPABASE_URL = "https://joakfrqtlhbrtwyqhwfl.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpvYWtmcnF0bGhicnR3eXFod2ZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA0NzA0NTQsImV4cCI6MjEwNjA0NjQ1NH0.uS9vCuMYp96X7qsP5kzT_009-gvSdxBQWlRkpXKQ9Sw";
 
+const TRADUCTIONS = {
+    fr: {
+        ssl: "Protection SSL Active",
+        deconnexion: "Déconnexion",
+        visuelTitre: "Votre argent, parfaitement sécurisé",
+        visuelTexte: "Accédez à des virements internationaux instantanés et gérez votre patrimoine en toute simplicité avec notre infrastructure chiffrée.",
+        tabConnexion: "Se connecter",
+        tabInscription: "Ouvrir un compte",
+        lblAuthNom: "Nom complet du titulaire",
+        lblAuthEmail: "Adresse Email",
+        lblAuthPass: "Mot de passe",
+        lblInscrNom: "Nom complet / Raison Sociale",
+        lblInscrTel: "N° Téléphone",
+        lblInscrEmail: "Adresse Email Professionnelle",
+        lblInscrPass: "Définir un mot de passe sécurisé",
+        lblInscrDevise: "Devise principale du compte",
+        btnConnexion: "Accéder à mon espace",
+        btnInscription: "Créer mon compte",
+        btnAdmin: "🔧 Espace Admin (Certification)",
+        adminTitre: "⚙️ Panneau d'Administration - Certification & Crédit",
+        lblAdminEmail: "Adresse E-mail du client à certifier :",
+        lblAdminNom: "Nom complet de la personne (optionnel) :",
+        lblAdminMontant: "Montant à créditer au client :",
+        btnCertifier: "Certifier & Créditer le compte",
+        btnFermer: "Fermer",
+        titulaireDefaut: "Titulaire du compte",
+        certifie: "✓ Compte Certifié",
+        enAttente: "⏳ En attente de certification",
+        alerteSusp: "⚠️ <strong>Compte Suspendu / En attente :</strong> Votre demande d'ouverture de compte est en cours de traitement. L'initiation de virement externe requiert l'autorisation manuelle d'un administrateur.",
+        soldeDispo: "Solde Disponible",
+        comptePrincipal: "Compte Courant Principal N° 4590-XXXX",
+        dernieresOps: "Dernières opérations",
+        aucuneOp: "Aucune opération historique disponible.",
+        titreVir: "Initier un nouveau virement",
+        descVir: "Transférez vos fonds de manière sécurisée vers n'importe quelle institution financière mondiale.",
+        lblVirNom: "Bénéficiaire (Nom complet)",
+        lblVirIban: "IBAN / Numéro de compte destinataire",
+        lblVirTel: "N° Téléphone du Bénéficiaire",
+        lblVirMontant: "Montant de l'envoi",
+        btnEnvoyer: "Confirmer et envoyer les fonds",
+        statutInit: "Initialisation du tunnel sécurisé...",
+        statut15: "Chiffrement des paquets financiers sécurisés...",
+        statut40: "Vérification de la conformité internationale anti-fraude...",
+        statut65: "Ouverture des canaux interbancaires d'envoi...",
+        statut85: "Ajustement final de la liaison de compensation...",
+        statut99: "En attente de la signature électronique...",
+        otpTitre: "Clé Interne d'Autorisation Requise",
+        btnValiderOtp: "Valider définitivement l'opération",
+        btnAnnulerOtp: "Annuler et revenir au tableau de bord",
+        succesTitre: "Transfert Exécuté avec Succès",
+        succesDesc: "Les fonds ont été chiffrés et transmis au réseau de compensation avec succès.",
+        succesBadge: "Transaction certifiée et enregistrée de manière irréversible",
+        recuTitreOff: "Récépissé Officiel de Virement",
+        recuStatutExec: "● TRANSACTION EXÉCUTÉE",
+        recuLblRef: "Référence Transaction :",
+        recuLblDate: "Date & Heure :",
+        recuSecEmetteur: "Informations Donneur d'Ordre (Émetteur)",
+        recuLblClient: "Nom du Client :",
+        recuLblEtab: "Établissement Émetteur :",
+        recuLblCompte: "Compte Débiteur :",
+        recuValCompte: "Compte Courant Principal N° 4590-XXXX",
+        recuSecBenef: "Informations Bénéficiaire",
+        recuLblBenef: "Bénéficiaire :",
+        recuLblIban: "IBAN / N° de compte :",
+        recuLblTel: "Téléphone Bénéficiaire :",
+        recuSecMontants: "Détails Réglementaires et Montants",
+        recuLblFrais: "Frais d'émission interbancaire :",
+        recuValFrais: "0,00 € (Inclus)",
+        recuLblAch: "Statut d'acheminement :",
+        recuValAch: "Validé & Chiffré SSL",
+        recuLblTotal: "Montant Total Débité :",
+        btnTelecharger: "📥 Télécharger / Imprimer le reçu (PDF)",
+        btnRetour: "Retour"
+    },
+    en: {
+        ssl: "SSL Protection Active",
+        deconnexion: "Sign Out",
+        visuelTitre: "Your money, securely protected",
+        visuelTexte: "Access instant international transfers and manage your funds with our encrypted banking infrastructure.",
+        tabConnexion: "Sign In",
+        tabInscription: "Open Account",
+        lblAuthNom: "Account Holder Full Name",
+        lblAuthEmail: "Email Address",
+        lblAuthPass: "Password",
+        lblInscrNom: "Full Name / Company Name",
+        lblInscrTel: "Phone Number",
+        lblInscrEmail: "Business Email Address",
+        lblInscrPass: "Set a secure password",
+        lblInscrDevise: "Primary Account Currency",
+        btnConnexion: "Access My Account",
+        btnInscription: "Create My Account",
+        btnAdmin: "🔧 Admin Panel (Certification)",
+        adminTitre: "⚙️ Admin Panel - Certification & Credit",
+        lblAdminEmail: "Client Email Address to certify:",
+        lblAdminNom: "Person's full name (optional):",
+        lblAdminMontant: "Amount to credit to client:",
+        btnCertifier: "Certify & Credit Account",
+        btnFermer: "Close",
+        titulaireDefaut: "Account Holder",
+        certifie: "✓ Certified Account",
+        enAttente: "⏳ Pending Certification",
+        alerteSusp: "⚠️ <strong>Account Pending / Suspended:</strong> Your account request is under review. External transfers require manual administrator approval.",
+        soldeDispo: "Available Balance",
+        comptePrincipal: "Main Checking Account No. 4590-XXXX",
+        dernieresOps: "Recent Transactions",
+        aucuneOp: "No transaction history available.",
+        titreVir: "Initiate a New Transfer",
+        descVir: "Transfer funds securely to any financial institution worldwide.",
+        lblVirNom: "Beneficiary (Full Name)",
+        lblVirIban: "IBAN / Recipient Account Number",
+        lblVirTel: "Beneficiary Phone Number",
+        lblVirMontant: "Transfer Amount",
+        btnEnvoyer: "Confirm and Send Funds",
+        statutInit: "Initializing secure tunnel...",
+        statut15: "Encrypting secure financial packets...",
+        statut40: "Checking international anti-fraud compliance...",
+        statut65: "Opening interbank transfer channels...",
+        statut85: "Finalizing clearing link adjustment...",
+        statut99: "Waiting for electronic signature...",
+        otpTitre: "Internal Authorization Key Required",
+        btnValiderOtp: "Permanently Validate Operation",
+        btnAnnulerOtp: "Cancel and Return to Dashboard",
+        succesTitre: "Transfer Completed Successfully",
+        succesDesc: "Funds have been encrypted and transmitted to the clearing network.",
+        succesBadge: "Certified and permanently recorded transaction",
+        recuTitreOff: "Official Transfer Receipt",
+        recuStatutExec: "● TRANSACTION COMPLETED",
+        recuLblRef: "Transaction Reference:",
+        recuLblDate: "Date & Time:",
+        recuSecEmetteur: "Sender Details (Originator)",
+        recuLblClient: "Client Name:",
+        recuLblEtab: "Issuing Institution:",
+        recuLblCompte: "Debited Account:",
+        recuValCompte: "Main Checking Account No. 4590-XXXX",
+        recuSecBenef: "Beneficiary Details",
+        recuLblBenef: "Beneficiary:",
+        recuLblIban: "IBAN / Account No.:",
+        recuLblTel: "Beneficiary Phone:",
+        recuSecMontants: "Regulatory & Amount Details",
+        recuLblFrais: "Interbank issuing fee:",
+        recuValFrais: "0.00 € (Included)",
+        recuLblAch: "Routing status:",
+        recuValAch: "Validated & SSL Encrypted",
+        recuLblTotal: "Total Debited Amount:",
+        btnTelecharger: "📥 Download / Print Receipt (PDF)",
+        btnRetour: "Back"
+    },
+    de: {
+        ssl: "SSL-Schutz Aktiv",
+        deconnexion: "Abmelden",
+        visuelTitre: "Ihr Geld, sicher geschützt",
+        visuelTexte: "Nutzen Sie internationale Überweisungen und verwalten Sie Ihr Guthaben über unsere verschlüsselte Infrastruktur.",
+        tabConnexion: "Anmelden",
+        tabInscription: "Konto eröffnen",
+        lblAuthNom: "Vollständiger Name des Inhabers",
+        lblAuthEmail: "E-Mail-Adresse",
+        lblAuthPass: "Passwort",
+        lblInscrNom: "Vollständiger Name / Firma",
+        lblInscrTel: "Telefonnummer",
+        lblInscrEmail: "Geschäftliche E-Mail-Adresse",
+        lblInscrPass: "Sicheres Passwort festlegen",
+        lblInscrDevise: "Hauptwährung des Kontos",
+        btnConnexion: "Auf mein Konto zugreifen",
+        btnInscription: "Konto erstellen",
+        btnAdmin: "🔧 Admin-Bereich (Zertifizierung)",
+        adminTitre: "⚙️ Admin-Bereich - Zertifizierung & Gutschrift",
+        lblAdminEmail: "E-Mail-Adresse des Kunden zur Zertifizierung:",
+        lblAdminNom: "Vollständiger Name der Person (optional):",
+        lblAdminMontant: "Betrag zur Gutschrift:",
+        btnCertifier: "Konto zertifizieren & gutschreiben",
+        btnFermer: "Schließen",
+        titulaireDefaut: "Kontoinhaber",
+        certifie: "✓ Konto Zertifiziert",
+        enAttente: "⏳ Zertifizierung ausstehend",
+        alerteSusp: "⚠️ <strong>Konto ausstehend / gesperrt:</strong> Ihre Kontoeröffnung wird geprüft. Externe Überweisungen erfordern die Freigabe durch einen Administrator.",
+        soldeDispo: "Verfügbares Guthaben",
+        comptePrincipal: "Hauptgirokonto Nr. 4590-XXXX",
+        dernieresOps: "Letzte Transaktionen",
+        aucuneOp: "Keine Transaktionen verfügbar.",
+        titreVir: "Neue Überweisung starten",
+        descVir: "Überweisen Sie Gelder sicher an Finanzinstitute weltweit.",
+        lblVirNom: "Empfänger (Vollständiger Name)",
+        lblVirIban: "IBAN / Empfängerkontonummer",
+        lblVirTel: "Telefonnummer des Empfängers",
+        lblVirMontant: "Überweisungsbetrag",
+        btnEnvoyer: "Überweisung bestätigen und senden",
+        statutInit: "Sicherer Tunnel wird initialisiert...",
+        statut15: "Finanzpakete werden verschlüsselt...",
+        statut40: "Internationale Betrugsprüfung läuft...",
+        statut65: "Interbankenkanäle werden geöffnet...",
+        statut85: "Letzte Anpassung der Abrechnung...",
+        statut99: "Warte auf elektronische Signatur...",
+        otpTitre: "Interner Autorisierungscode erforderlich",
+        btnValiderOtp: "Vorgang endgültig bestätigen",
+        btnAnnulerOtp: "Abbrechen und zur Übersicht zurückkehren",
+        succesTitre: "Überweisung erfolgreich ausgeführt",
+        succesDesc: "Die Gelder wurden verschlüsselt und an das Zahlungsnetzwerk übermittelt.",
+        succesBadge: "Zertifizierte und dauerhaft gespeicherte Transaktion",
+        recuTitreOff: "Offizieller Überweisungsbeleg",
+        recuStatutExec: "● TRANSAKTION AUSGEFÜHRT",
+        recuLblRef: "Transaktionsreferenz:",
+        recuLblDate: "Datum & Uhrzeit:",
+        recuSecEmetteur: "Auftraggeberdaten (Absender)",
+        recuLblClient: "Kundenname:",
+        recuLblEtab: "Auftraggebendes Institut:",
+        recuLblCompte: "Belastetes Konto:",
+        recuValCompte: "Hauptgirokonto Nr. 4590-XXXX",
+        recuSecBenef: "Empfängerdaten",
+        recuLblBenef: "Empfänger:",
+        recuLblIban: "IBAN / Kontonummer:",
+        recuLblTel: "Telefon des Empfängers:",
+        recuSecMontants: "Regulatorische Angaben & Beträge",
+        recuLblFrais: "Interbanken-Gebühr:",
+        recuValFrais: "0,00 € (Inklusive)",
+        recuLblAch: "Übermittlungsstatus:",
+        recuValAch: "Geprüft & SSL-verschlüsselt",
+        recuLblTotal: "Gesamtbetrag:",
+        btnTelecharger: "📥 Beleg herunterladen / drucken (PDF)",
+        btnRetour: "Zurück"
+    },
+    es: {
+        ssl: "Protección SSL Activa",
+        deconnexion: "Cerrar sesión",
+        visuelTitre: "Su dinero, perfectamente protegido",
+        visuelTexte: "Acceda a transferencias internacionales instantáneas y gestione sus fondos con nuestra infraestructura cifrada.",
+        tabConnexion: "Iniciar sesión",
+        tabInscription: "Abrir cuenta",
+        lblAuthNom: "Nombre completo del titular",
+        lblAuthEmail: "Correo electrónico",
+        lblAuthPass: "Contraseña",
+        lblInscrNom: "Nombre completo / Razón social",
+        lblInscrTel: "Teléfono",
+        lblInscrEmail: "Correo electrónico profesional",
+        lblInscrPass: "Definir una contraseña segura",
+        lblInscrDevise: "Moneda principal de la cuenta",
+        btnConnexion: "Acceder a mi espacio",
+        btnInscription: "Crear mi cuenta",
+        btnAdmin: "🔧 Panel Admin (Certificación)",
+        adminTitre: "⚙️ Panel de Administración - Certificación y Crédito",
+        lblAdminEmail: "Correo electrónico del cliente a certificar:",
+        lblAdminNom: "Nombre completo de la persona (opcional):",
+        lblAdminMontant: "Monto a acreditar al cliente:",
+        btnCertifier: "Certificar y acreditar cuenta",
+        btnFermer: "Cerrar",
+        titulaireDefaut: "Titular de la cuenta",
+        certifie: "✓ Cuenta Certificada",
+        enAttente: "⏳ Pendiente de certificación",
+        alerteSusp: "⚠️ <strong>Cuenta suspendida / pendiente:</strong> Su solicitud de apertura está en proceso. Las transferencias externas requieren autorización manual de un administrador.",
+        soldeDispo: "Saldo disponible",
+        comptePrincipal: "Cuenta Corriente Principal N.º 4590-XXXX",
+        dernieresOps: "Últimas operaciones",
+        aucuneOp: "No hay operaciones históricas disponibles.",
+        titreVir: "Iniciar una nueva transferencia",
+        descVir: "Transfiera sus fondos de forma segura a cualquier institución financiera mundial.",
+        lblVirNom: "Beneficiario (Nombre completo)",
+        lblVirIban: "IBAN / Número de cuenta de destino",
+        lblVirTel: "Teléfono del beneficiario",
+        lblVirMontant: "Monto del envío",
+        btnEnvoyer: "Confirmar y enviar fondos",
+        statutInit: "Inicializando túnel seguro...",
+        statut15: "Cifrando paquetes financieros seguros...",
+        statut40: "Verificando cumplimiento internacional antifraude...",
+        statut65: "Abriendo canales interbancarios de envío...",
+        statut85: "Ajuste final del enlace de compensación...",
+        statut99: "Esperando firma electrónica...",
+        otpTitre: "Clave interna de autorización requerida",
+        btnValiderOtp: "Validar definitivamente la operación",
+        btnAnnulerOtp: "Cancelar y volver al panel",
+        succesTitre: "Transferencia ejecutada con éxito",
+        succesDesc: "Los fondos han sido cifrados y transmitidos a la red de compensación.",
+        succesBadge: "Transacción certificada y registrada de forma irreversible",
+        recuTitreOff: "Comprobante oficial de transferencia",
+        recuStatutExec: "● TRANSACCIÓN EJECUTADA",
+        recuLblRef: "Referencia de transacción:",
+        recuLblDate: "Fecha y hora:",
+        recuSecEmetteur: "Datos del ordenante (Emisor)",
+        recuLblClient: "Nombre del cliente:",
+        recuLblEtab: "Entidad emisora:",
+        recuLblCompte: "Cuenta de cargo:",
+        recuValCompte: "Cuenta Corriente Principal N.º 4590-XXXX",
+        recuSecBenef: "Datos del beneficiario",
+        recuLblBenef: "Beneficiario:",
+        recuLblIban: "IBAN / N.º de cuenta:",
+        recuLblTel: "Teléfono del beneficiario:",
+        recuSecMontants: "Detalles regulatorios y montos",
+        recuLblFrais: "Comisión de emisión interbancaria:",
+        recuValFrais: "0,00 € (Incluida)",
+        recuLblAch: "Estado de envío:",
+        recuValAch: "Validado y cifrado SSL",
+        recuLblTotal: "Monto total debitado:",
+        btnTelecharger: "📥 Descargar / Imprimir comprobante (PDF)",
+        btnRetour: "Volver"
+    },
+    it: {
+        ssl: "Protezione SSL Attiva",
+        deconnexion: "Esci",
+        visuelTitre: "Il tuo denaro, perfettamente protetto",
+        visuelTexte: "Accedi a bonifici internazionali istantanei e gestisci il tuo patrimonio con la nostra infrastruttura crittografata.",
+        tabConnexion: "Accedi",
+        tabInscription: "Apri un conto",
+        lblAuthNom: "Nome completo dell'intestatario",
+        lblAuthEmail: "Indirizzo Email",
+        lblAuthPass: "Password",
+        lblInscrNom: "Nome completo / Ragione sociale",
+        lblInscrTel: "Numero di telefono",
+        lblInscrEmail: "Indirizzo Email professionale",
+        lblInscrPass: "Imposta una password sicura",
+        lblInscrDevise: "Valuta principale del conto",
+        btnConnexion: "Accedi al mio spazio",
+        btnInscription: "Crea il mio conto",
+        btnAdmin: "🔧 Pannello Admin (Certificazione)",
+        adminTitre: "⚙️ Pannello di Amministrazione - Certificazione e Credito",
+        lblAdminEmail: "Indirizzo Email del cliente da certificare:",
+        lblAdminNom: "Nome completo della persona (opzionale):",
+        lblAdminMontant: "Importo da accreditare al cliente:",
+        btnCertifier: "Certifica e accredita conto",
+        btnFermer: "Chiudi",
+        titulaireDefaut: "Intestatario del conto",
+        certifie: "✓ Conto Certificato",
+        enAttente: "⏳ In attesa di certificazione",
+        alerteSusp: "⚠️ <strong>Conto sospeso / in attesa:</strong> La richiesta di apertura conto è in fase di elaborazione. I bonifici esterni richiedono l'approvazione manuale di un amministratore.",
+        soldeDispo: "Saldo disponibile",
+        comptePrincipal: "Conto Corrente Principale N. 4590-XXXX",
+        dernieresOps: "Ultime operazioni",
+        aucuneOp: "Nessuna operazione storica disponibile.",
+        titreVir: "Avvia un nuovo bonifico",
+        descVir: "Trasferisci fondi in modo sicuro verso qualsiasi istituto finanziario nel mondo.",
+        lblVirNom: "Beneficiario (Nome completo)",
+        lblVirIban: "IBAN / Numero di conto destinatario",
+        lblVirTel: "Telefono del beneficiario",
+        lblVirMontant: "Importo del bonifico",
+        btnEnvoyer: "Conferma e invia fondi",
+        statutInit: "Inizializzazione del tunnel sicuro...",
+        statut15: "Crittografia dei pacchetti finanziari sicuri...",
+        statut40: "Verifica conformità antifrode internazionale...",
+        statut65: "Apertura canali interbancari di invio...",
+        statut85: "Regolazione finale del collegamento di compensazione...",
+        statut99: "In attesa della firma elettronica...",
+        otpTitre: "Chiave interna di autorizzazione richiesta",
+        btnValiderOtp: "Convalida definitivamente l'operazione",
+        btnAnnulerOtp: "Annulla e torna alla dashboard",
+        succesTitre: "Bonifico eseguito con successo",
+        succesDesc: "I fondi sono stati crittografati e trasmessi alla rete di compensazione.",
+        succesBadge: "Transazione certificata e registrata in modo irreversibile",
+        recuTitreOff: "Ricevuta ufficiale di bonifico",
+        recuStatutExec: "● TRANSAZIONE ESEGUITA",
+        recuLblRef: "Riferimento transazione:",
+        recuLblDate: "Data e ora:",
+        recuSecEmetteur: "Informazioni ordinante (Mittente)",
+        recuLblClient: "Nome del cliente:",
+        recuLblEtab: "Istituto emittente:",
+        recuLblCompte: "Conto addebitato:",
+        recuValCompte: "Conto Corrente Principale N. 4590-XXXX",
+        recuSecBenef: "Informazioni beneficiario",
+        recuLblBenef: "Beneficiario:",
+        recuLblIban: "IBAN / N. di conto:",
+        recuLblTel: "Telefono beneficiario:",
+        recuSecMontants: "Dettagli normativi e importi",
+        recuLblFrais: "Commissione di emissione interbancaria:",
+        recuValFrais: "0,00 € (Inclusa)",
+        recuLblAch: "Stato di inoltro:",
+        recuValAch: "Validato e crittografato SSL",
+        recuLblTotal: "Importo totale addebitato:",
+        btnTelecharger: "📥 Scarica / Stampa ricevuta (PDF)",
+        btnRetour: "Indietro"
+    }
+};
+
 var clientSupabase = null;
+var modeActuel = 'connexion';
+var donneesUtilisateurActuel = null;
+var userSession = null;
+var timerProgression = null;
+var langueActuelle = 'fr';
+
+function getTexteTraduit(cle) {
+    var dico = TRADUCTIONS[langueActuelle] || TRADUCTIONS.fr;
+    return dico[cle] || TRADUCTIONS.fr[cle] || "";
+}
+
+function setTexte(id, texte) {
+    var el = document.getElementById(id);
+    if (el) {
+        el.innerText = texte;
+    }
+}
+
+function setHtml(id, html) {
+    var el = document.getElementById(id);
+    if (el) {
+        el.innerHTML = html;
+    }
+}
+
+function setValeur(id, valeur) {
+    var el = document.getElementById(id);
+    if (el) {
+        el.value = valeur;
+    }
+}
+
+function getValeur(id) {
+    var el = document.getElementById(id);
+    return el ? (el.value || "") : "";
+}
+
+function traduirePage(langue) {
+    langueActuelle = TRADUCTIONS[langue] ? langue : "fr";
+    document.documentElement.lang = langueActuelle;
+
+    setTexte("txt-statut-ssl", getTexteTraduit("ssl"));
+    setTexte("btn-deconnexion", getTexteTraduit("deconnexion"));
+    setTexte("visuel-titre", getTexteTraduit("visuelTitre"));
+    setTexte("visuel-texte", getTexteTraduit("visuelTexte"));
+    setTexte("tab-connexion", getTexteTraduit("tabConnexion"));
+    setTexte("tab-inscription", getTexteTraduit("tabInscription"));
+    setTexte("lbl-auth-nom", getTexteTraduit("lblAuthNom"));
+    setTexte("lbl-auth-email", getTexteTraduit("lblAuthEmail"));
+    setTexte("lbl-auth-pass", getTexteTraduit("lblAuthPass"));
+    setTexte("lbl-inscr-nom", getTexteTraduit("lblInscrNom"));
+    setTexte("lbl-inscr-tel", getTexteTraduit("lblInscrTel"));
+    setTexte("lbl-inscr-email", getTexteTraduit("lblInscrEmail"));
+    setTexte("lbl-inscr-pass", getTexteTraduit("lblInscrPass"));
+    setTexte("lbl-inscr-devise", getTexteTraduit("lblInscrDevise"));
+    setTexte("btn-auth-action", modeActuel === "connexion" ? getTexteTraduit("btnConnexion") : getTexteTraduit("btnInscription"));
+    setTexte("btn-ouvrir-admin", getTexteTraduit("btnAdmin"));
+    setTexte("admin-titre", getTexteTraduit("adminTitre"));
+    setTexte("lbl-admin-email", getTexteTraduit("lblAdminEmail"));
+    setTexte("lbl-admin-nom", getTexteTraduit("lblAdminNom"));
+    setTexte("lbl-admin-montant", getTexteTraduit("lblAdminMontant"));
+    setTexte("btn-admin-certifier", getTexteTraduit("btnCertifier"));
+    setTexte("btn-admin-fermer", getTexteTraduit("btnFermer"));
+    setHtml("alerte-autorisation", getTexteTraduit("alerteSusp"));
+    setTexte("lbl-solde-dispo", getTexteTraduit("soldeDispo"));
+    setTexte("txt-compte-principal", getTexteTraduit("comptePrincipal"));
+    setTexte("lbl-dernieres-ops", getTexteTraduit("dernieresOps"));
+    setTexte("titre-nouveau-virement", getTexteTraduit("titreVir"));
+    setTexte("desc-nouveau-virement", getTexteTraduit("descVir"));
+    setTexte("lbl-vir-nom", getTexteTraduit("lblVirNom"));
+    setTexte("lbl-vir-iban", getTexteTraduit("lblVirIban"));
+    setTexte("lbl-vir-tel", getTexteTraduit("lblVirTel"));
+    setTexte("lbl-vir-montant", getTexteTraduit("lblVirMontant"));
+    setTexte("btn-confirmer-envoi", getTexteTraduit("btnEnvoyer"));
+    setTexte("texte-statut", getTexteTraduit("statutInit"));
+    setTexte("otp-titre", getTexteTraduit("otpTitre"));
+    setTexte("btn-valider-otp", getTexteTraduit("btnValiderOtp"));
+    setTexte("btn-annuler-otp", getTexteTraduit("btnAnnulerOtp"));
+    setTexte("succes-titre", getTexteTraduit("succesTitre"));
+    setTexte("succes-desc", getTexteTraduit("succesDesc"));
+    setTexte("succes-badge", getTexteTraduit("succesBadge"));
+    setTexte("recu-titre-officiel", getTexteTraduit("recuTitreOff"));
+    setTexte("recu-statut-exec", getTexteTraduit("recuStatutExec"));
+    setTexte("recu-lbl-ref", getTexteTraduit("recuLblRef"));
+    setTexte("recu-lbl-date", getTexteTraduit("recuLblDate"));
+    setTexte("recu-sec-emetteur", getTexteTraduit("recuSecEmetteur"));
+    setTexte("recu-lbl-client", getTexteTraduit("recuLblClient"));
+    setTexte("recu-lbl-etab", getTexteTraduit("recuLblEtab"));
+    setTexte("recu-lbl-compte", getTexteTraduit("recuLblCompte"));
+    setTexte("recu-val-compte", getTexteTraduit("recuValCompte"));
+    setTexte("recu-sec-benef", getTexteTraduit("recuSecBenef"));
+    setTexte("recu-lbl-benef", getTexteTraduit("recuLblBenef"));
+    setTexte("recu-lbl-iban", getTexteTraduit("recuLblIban"));
+    setTexte("recu-lbl-tel", getTexteTraduit("recuLblTel"));
+    setTexte("recu-sec-montants", getTexteTraduit("recuSecMontants"));
+    setTexte("recu-lbl-frais", getTexteTraduit("recuLblFrais"));
+    setTexte("recu-val-frais", getTexteTraduit("recuValFrais"));
+    setTexte("recu-lbl-acheminement", getTexteTraduit("recuLblAch"));
+    setTexte("recu-val-acheminement", getTexteTraduit("recuValAch"));
+    setTexte("recu-lbl-total", getTexteTraduit("recuLblTotal"));
+    setTexte("btn-telecharger-recu", getTexteTraduit("btnTelecharger"));
+    setTexte("btn-retour-recu", getTexteTraduit("btnRetour"));
+
+    if (donneesUtilisateurActuel) {
+        var nomAff = obtenirNomReel(donneesUtilisateurActuel.nom, donneesUtilisateurActuel.email);
+        setTexte("client-nom-affiche", nomAff);
+        setTexte("recu-emetteur-nom", nomAff);
+        var badgeStatut = document.getElementById("badge-statut-compte");
+        if (badgeStatut) {
+            badgeStatut.innerText = donneesUtilisateurActuel.autorise ? getTexteTraduit("certifie") : getTexteTraduit("enAttente");
+        }
+        rafraichirHistorique();
+    } else {
+        setTexte("client-nom-affiche", getTexteTraduit("titulaireDefaut"));
+        setTexte("recu-emetteur-nom", getTexteTraduit("titulaireDefaut"));
+    }
+}
+
+function obtenirNomReel(nomCandidate, email) {
+    var propre = (nomCandidate || "").trim();
+    var emailClean = normaliserEmail(email);
+    var prefixeEmail = emailClean ? emailClean.split('@')[0] : "";
+    if (!propre || (prefixeEmail && propre.toLowerCase() === prefixeEmail.toLowerCase()) || propre.toLowerCase() === "client" || propre.toLowerCase() === "utilisateur" || propre.toLowerCase() === "titulaire du compte") {
+        return getTexteTraduit("titulaireDefaut");
+    }
+    return propre;
+}
 
 function initialiserSupabase() {
     try {
+        if (clientSupabase) return clientSupabase;
         if (window.supabase && typeof window.supabase.createClient === 'function') {
             clientSupabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         } else if (typeof createClient === 'function') {
             clientSupabase = createClient(SUPABASE_URL, SUPABASE_KEY);
         }
     } catch (e) {
-        console.error("Erreur Supabase:", e);
+        console.warn("Initialisation Supabase différée:", e);
     }
+    return clientSupabase;
 }
 
 function normaliserEmail(email) {
     return (email || "").trim().toLowerCase();
 }
 
+function analyserMontant(valeur) {
+    if (typeof valeur === 'number') return isNaN(valeur) ? 0 : valeur;
+    var propre = String(valeur || "0")
+        .replace(/\s+/g, '')
+        .replace(/\u00a0+/g, '')
+        .replace(/\u202f+/g, '')
+        .replace(',', '.')
+        .replace(/[^0-9.-]/g, '');
+    var num = parseFloat(propre);
+    return isNaN(num) ? 0 : num;
+}
+
+function formaterMontant(num) {
+    var val = isNaN(num) ? 0 : num;
+    var fixe = val.toFixed(2);
+    var parties = fixe.split('.');
+    parties[0] = parties[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return parties[0] + ',' + parties[1];
+}
+
+function afficherEcran(idEcran) {
+    var ecrans = ["ecran-authentification", "ecran-dashboard", "ecran-chargement", "ecran-code", "ecran-succes"];
+    ecrans.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) {
+            if (id === "ecran-authentification") {
+                el.style.display = (id === idEcran) ? "flex" : "none";
+            } else {
+                el.style.display = (id === idEcran) ? "block" : "none";
+            }
+        }
+    });
+    var btnDeco = document.getElementById("btn-deconnexion");
+    if (btnDeco) {
+        btnDeco.style.display = (idEcran === "ecran-dashboard") ? "inline-block" : "none";
+    }
+}
+
 async function enregistrerCompteSupabase(compteObj) {
     if (!compteObj || !compteObj.email) return false;
     compteObj.email = normaliserEmail(compteObj.email);
-    localStorage.setItem("compte_" + compteObj.email, JSON.stringify(compteObj));
+    compteObj.nom = obtenirNomReel(compteObj.nom, compteObj.email);
+    try {
+        localStorage.setItem("compte_" + compteObj.email, JSON.stringify(compteObj));
+    } catch (e) {}
 
-    if (!clientSupabase) initialiserSupabase();
-    if (!clientSupabase) return false;
+    var sb = initialiserSupabase();
+    if (!sb) return false;
 
     try {
-        const { error } = await clientSupabase
+        const { error } = await sb
             .from(TABLE_COMPTES)
             .upsert({
                 email: compteObj.email,
-                nom: compteObj.nom || compteObj.email.split('@')[0],
+                nom: compteObj.nom,
                 telephone: compteObj.telephone || "",
                 solde: compteObj.solde || "0,00",
                 devise: compteObj.devise || "€",
@@ -487,10 +1056,10 @@ async function lireCompteSupabase(email) {
     var emailClean = normaliserEmail(email);
     if (!emailClean) return null;
 
-    if (!clientSupabase) initialiserSupabase();
-    if (clientSupabase) {
+    var sb = initialiserSupabase();
+    if (sb) {
         try {
-            const { data, error } = await clientSupabase
+            const { data, error } = await sb
                 .from(TABLE_COMPTES)
                 .select("*")
                 .eq("email", emailClean)
@@ -498,15 +1067,17 @@ async function lireCompteSupabase(email) {
 
             if (!error && data) {
                 var compteSynchro = {
-                    email: data.email,
-                    nom: data.nom || emailClean.split('@')[0],
+                    email: normaliserEmail(data.email || emailClean),
+                    nom: obtenirNomReel(data.nom, emailClean),
                     telephone: data.telephone || "",
                     solde: data.solde || "0,00",
                     devise: data.devise || "€",
                     autorise: Boolean(data.autorise),
                     transactions: Array.isArray(data.transactions) ? data.transactions : []
                 };
-                localStorage.setItem("compte_" + emailClean, JSON.stringify(compteSynchro));
+                try {
+                    localStorage.setItem("compte_" + emailClean, JSON.stringify(compteSynchro));
+                } catch (e) {}
                 return compteSynchro;
             }
         } catch (e) {
@@ -514,16 +1085,16 @@ async function lireCompteSupabase(email) {
         }
     }
 
-    var sauvegarde = localStorage.getItem("compte_" + emailClean);
-    if (sauvegarde) {
-        return JSON.parse(sauvegarde);
-    }
+    try {
+        var sauvegarde = localStorage.getItem("compte_" + emailClean);
+        if (sauvegarde) {
+            var objLocal = JSON.parse(sauvegarde);
+            objLocal.nom = obtenirNomReel(objLocal.nom, emailClean);
+            return objLocal;
+        }
+    } catch (e) {}
     return null;
 }
-
-var modeActuel = 'connexion';
-var donneesUtilisateurActuel = null;
-var userSession = null;
 
 function changerOnglet(mode) { 
     modeActuel = mode; 
@@ -531,130 +1102,151 @@ function changerOnglet(mode) {
     var tabInscription = document.getElementById('tab-inscription'); 
     var blocConnexion = document.getElementById('bloc-connexion');
     var blocInscription = document.getElementById('bloc-inscription');
-    var btnAction = document.getElementById('btn-auth-action');
 
     if (mode === 'connexion') { 
-        tabConnexion.className = 'onglet actif'; 
-        tabInscription.className = 'onglet'; 
-        blocConnexion.style.display = 'block';
-        blocInscription.style.display = 'none';
-        btnAction.innerText = "Accéder à mon espace"; 
+        if (tabConnexion) tabConnexion.className = 'onglet actif'; 
+        if (tabInscription) tabInscription.className = 'onglet'; 
+        if (blocConnexion) blocConnexion.style.display = 'block';
+        if (blocInscription) blocInscription.style.display = 'none';
+        setTexte("btn-auth-action", getTexteTraduit("btnConnexion")); 
     } else { 
-        tabConnexion.className = 'onglet'; 
-        tabInscription.className = 'onglet actif'; 
-        blocConnexion.style.display = 'none';
-        blocInscription.style.display = 'block';
-        btnAction.innerText = "Créer mon compte"; 
+        if (tabConnexion) tabConnexion.className = 'onglet'; 
+        if (tabInscription) tabInscription.className = 'onglet actif'; 
+        if (blocConnexion) blocConnexion.style.display = 'none';
+        if (blocInscription) blocInscription.style.display = 'block';
+        setTexte("btn-auth-action", getTexteTraduit("btnInscription")); 
     } 
 }
 
 function ouvrirEspaceAdminSecurise() {
     var codeSaisi = prompt("🔒 Sécurité :\nSaisissez le CODE ADMINISTRATEUR :");
-    if (codeSaisi === CODE_SECRET_ADMIN) {
-        document.getElementById("zone-admin-test").style.display = "block";
-        if (donneesUtilisateurActuel && donneesUtilisateurActuel.email) {
-            document.getElementById("admin-target-email").value = donneesUtilisateurActuel.email;
+    if (codeSaisi === null) return;
+    if (String(codeSaisi).trim() === CODE_SECRET_ADMIN) {
+        var zoneAdmin = document.getElementById("zone-admin-test");
+        if (zoneAdmin) {
+            zoneAdmin.style.display = "block";
+            if (donneesUtilisateurActuel) {
+                if (donneesUtilisateurActuel.email) setValeur("admin-target-email", donneesUtilisateurActuel.email);
+                if (donneesUtilisateurActuel.nom && donneesUtilisateurActuel.nom !== getTexteTraduit("titulaireDefaut")) {
+                    setValeur("admin-target-nom", donneesUtilisateurActuel.nom);
+                }
+            }
+            zoneAdmin.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (codeSaisi !== null) {
+    } else {
         alert("❌ Code administrateur incorrect.");
     }
 }
 
 function fermerEspaceAdmin() {
-    document.getElementById("zone-admin-test").style.display = "none";
+    var zoneAdmin = document.getElementById("zone-admin-test");
+    if (zoneAdmin) zoneAdmin.style.display = "none";
 }
 
 async function certifierEtCrediterCompteAdmin() {
-    var emailCible = normaliserEmail(document.getElementById("admin-target-email").value);
-    var montantChoisi = document.getElementById("admin-credit-montant").value || "0";
+    var emailCible = normaliserEmail(getValeur("admin-target-email"));
+    var nomSaisiAdmin = getValeur("admin-target-nom").trim();
+    var montantBrut = analyserMontant(getValeur("admin-credit-montant"));
 
     if (!emailCible) {
         alert("Veuillez saisir l'adresse e-mail du client à certifier.");
         return;
     }
 
-    var montantFormate = parseFloat(montantChoisi).toLocaleString('fr-FR', { minimumFractionDigits: 2 });
-    var existant = await lireCompteSupabase(emailCible);
+    var montantFormate = formaterMontant(montantBrut);
+    var existant = null;
+    try {
+        existant = await lireCompteSupabase(emailCible);
+    } catch (e) {}
+
+    var nomFinal = nomSaisiAdmin ? obtenirNomReel(nomSaisiAdmin, emailCible) : obtenirNomReel(existant ? existant.nom : "", emailCible);
 
     var compteObj = existant || {
         email: emailCible,
-        nom: emailCible.split('@')[0],
+        nom: nomFinal,
         telephone: "",
         devise: "€",
         transactions: []
     };
 
+    compteObj.nom = nomFinal;
     compteObj.autorise = true;
     compteObj.solde = montantFormate;
 
-    var synchroOk = await enregistrerCompteSupabase(compteObj);
+    var synchroOk = false;
+    try {
+        synchroOk = await enregistrerCompteSupabase(compteObj);
+    } catch (e) {
+        synchroOk = false;
+    }
 
     if (donneesUtilisateurActuel && normaliserEmail(donneesUtilisateurActuel.email) === emailCible) {
         donneesUtilisateurActuel = compteObj;
         connexionReussie();
     }
 
+    fermerEspaceAdmin();
+
     if (synchroOk) {
         alert("✅ Compte (" + emailCible + ") certifié et crédité de " + montantFormate + " " + compteObj.devise + " dans Supabase.");
     } else {
         alert("⚠️ Compte (" + emailCible + ") mis à jour localement, mais vérifiez la table 'comptes_clients' sur Supabase.");
     }
-    fermerEspaceAdmin();
 }
 
 async function gererAuthentificationOuInscription() {
-    if (!clientSupabase) initialiserSupabase();
+    var sb = initialiserSupabase();
 
     if (modeActuel === 'connexion') {
-        var userSaisi = normaliserEmail(document.getElementById("auth-user").value);
-        var passSaisi = document.getElementById("auth-pass").value;
+        var nomConnexion = getValeur("auth-nom").trim();
+        var userSaisi = normaliserEmail(getValeur("auth-user"));
+        var passSaisi = getValeur("auth-pass");
 
         if (!userSaisi || !passSaisi) {
-            alert("Veuillez remplir tous les champs.");
+            alert("Veuillez remplir l'adresse e-mail et le mot de passe.");
             return;
         }
 
-        if (clientSupabase) {
+        if (sb && sb.auth) {
             try {
-                const { data, error } = await clientSupabase.auth.signInWithPassword({
+                const { data, error } = await sb.auth.signInWithPassword({
                     email: userSaisi,
                     password: passSaisi
                 });
                 if (!error && data && data.user) {
                     userSession = data.user;
                 }
-            } catch (e) {
-                console.log("Auth Supabase ignorée");
-            }
+            } catch (e) {}
         }
 
-        await chargerProfilUtilisateur(userSaisi);
+        await chargerProfilUtilisateur(userSaisi, nomConnexion);
         connexionReussie();
 
     } else {
-        var nomSaisi = document.getElementById("inscr-nom").value || "Client";
-        var indicatifTel = document.getElementById("inscr-indicatif").value || "";
-        var numTelSaisi = document.getElementById("inscr-tel").value || "";
+        var nomSaisi = getValeur("inscr-nom").trim();
+        var indicatifTel = getValeur("inscr-indicatif");
+        var numTelSaisi = getValeur("inscr-tel").trim();
         var telSaisi = (indicatifTel + " " + numTelSaisi).trim();
         
-        var emailSaisi = normaliserEmail(document.getElementById("inscr-email").value);
-        var passSaisi = document.getElementById("inscr-pass").value;
-        var deviseSaisie = document.getElementById("inscr-devise").value;
+        var emailSaisi = normaliserEmail(getValeur("inscr-email"));
+        var passSaisi = getValeur("inscr-pass");
+        var deviseSaisie = getValeur("inscr-devise") || "€";
         
         if (!emailSaisi || !passSaisi) {
             alert("Veuillez remplir l'e-mail et le mot de passe.");
             return;
         }
 
-        if (clientSupabase) {
+        var nomPropre = obtenirNomReel(nomSaisi, emailSaisi);
+
+        if (sb && sb.auth) {
             try {
-                const { data } = await clientSupabase.auth.signUp({
+                const { data } = await sb.auth.signUp({
                     email: emailSaisi,
                     password: passSaisi,
                     options: {
                         data: {
-                            nom: nomSaisi,
+                            nom: nomPropre,
                             telephone: telSaisi,
                             solde: "0,00",
                             devise: deviseSaisie,
@@ -663,14 +1255,12 @@ async function gererAuthentificationOuInscription() {
                     }
                 });
                 if (data && data.user) userSession = data.user;
-            } catch (e) {
-                console.log("Signup Supabase ignoré");
-            }
+            } catch (e) {}
         }
 
         donneesUtilisateurActuel = {
             email: emailSaisi,
-            nom: nomSaisi,
+            nom: nomPropre,
             telephone: telSaisi,
             solde: "0,00",
             devise: deviseSaisie,
@@ -678,23 +1268,35 @@ async function gererAuthentificationOuInscription() {
             transactions: []
         };
 
-        await enregistrerCompteSupabase(donneesUtilisateurActuel);
-        localStorage.setItem("dernier_email_connecte", emailSaisi);
+        try {
+            await enregistrerCompteSupabase(donneesUtilisateurActuel);
+            localStorage.setItem("dernier_email_connecte", emailSaisi);
+        } catch (e) {}
 
         alert("✅ Compte créé avec succès ! Bienvenue dans votre espace client.");
         connexionReussie();
     }
 }
 
-async function chargerProfilUtilisateur(emailUser) {
-    var emailRecherche = normaliserEmail(emailUser || (userSession ? userSession.email : "") || localStorage.getItem("dernier_email_connecte"));
+async function chargerProfilUtilisateur(emailUser, nomSaisiConnexion) {
+    var dernierEmail = "";
+    try { dernierEmail = localStorage.getItem("dernier_email_connecte") || ""; } catch (e) {}
+    var emailRecherche = normaliserEmail(emailUser || (userSession ? userSession.email : "") || dernierEmail);
     
     if (emailRecherche) {
         var compteDistant = await lireCompteSupabase(emailRecherche);
         if (compteDistant) {
+            if (nomSaisiConnexion) {
+                compteDistant.nom = obtenirNomReel(nomSaisiConnexion, emailRecherche);
+            } else {
+                compteDistant.nom = obtenirNomReel(compteDistant.nom, emailRecherche);
+            }
             donneesUtilisateurActuel = compteDistant;
-            if (!donneesUtilisateurActuel.transactions) donneesUtilisateurActuel.transactions = [];
-            localStorage.setItem("dernier_email_connecte", emailRecherche);
+            if (!Array.isArray(donneesUtilisateurActuel.transactions)) donneesUtilisateurActuel.transactions = [];
+            try {
+                localStorage.setItem("dernier_email_connecte", emailRecherche);
+                await enregistrerCompteSupabase(donneesUtilisateurActuel);
+            } catch (e) {}
             return;
         }
     }
@@ -703,7 +1305,7 @@ async function chargerProfilUtilisateur(emailUser) {
         var meta = userSession.user_metadata || {};
         donneesUtilisateurActuel = {
             email: normaliserEmail(userSession.email),
-            nom: meta.nom || "Utilisateur",
+            nom: obtenirNomReel(nomSaisiConnexion || meta.nom, userSession.email),
             telephone: meta.telephone || "",
             solde: meta.solde || "0,00",
             devise: meta.devise || "€",
@@ -713,7 +1315,7 @@ async function chargerProfilUtilisateur(emailUser) {
     } else {
         donneesUtilisateurActuel = {
             email: emailRecherche || "client@exemple.com",
-            nom: emailRecherche ? emailRecherche.split('@')[0] : "Client",
+            nom: obtenirNomReel(nomSaisiConnexion, emailRecherche),
             telephone: "",
             solde: "0,00",
             devise: "€",
@@ -723,42 +1325,90 @@ async function chargerProfilUtilisateur(emailUser) {
     }
 
     if (emailRecherche) {
-        localStorage.setItem("dernier_email_connecte", emailRecherche);
-        await enregistrerCompteSupabase(donneesUtilisateurActuel);
+        try {
+            localStorage.setItem("dernier_email_connecte", emailRecherche);
+            await enregistrerCompteSupabase(donneesUtilisateurActuel);
+        } catch (e) {}
     }
 }
 
 function connexionReussie() { 
-    document.getElementById("ecran-authentification").style.display = "none"; 
-    document.getElementById("ecran-dashboard").style.display = "block"; 
+    if (!donneesUtilisateurActuel) {
+        donneesUtilisateurActuel = {
+            email: "client@exemple.com",
+            nom: getTexteTraduit("titulaireDefaut"),
+            solde: "0,00",
+            devise: "€",
+            autorise: false,
+            transactions: []
+        };
+    }
+
+    donneesUtilisateurActuel.nom = obtenirNomReel(donneesUtilisateurActuel.nom, donneesUtilisateurActuel.email);
+    afficherEcran("ecran-dashboard");
     
-    document.getElementById("solde-valeur").innerText = donneesUtilisateurActuel.solde + " " + donneesUtilisateurActuel.devise;
-    document.getElementById("symbole-devise-virement").innerText = donneesUtilisateurActuel.devise;
+    setTexte("client-nom-affiche", donneesUtilisateurActuel.nom);
+    setTexte("client-email-affiche", donneesUtilisateurActuel.email || "");
+    setTexte("solde-valeur", (donneesUtilisateurActuel.solde || "0,00") + " " + (donneesUtilisateurActuel.devise || "€"));
+    setTexte("symbole-devise-virement", donneesUtilisateurActuel.devise || "€");
     
     var banniere = document.getElementById("alerte-autorisation");
     var btnEnvoi = document.getElementById("btn-confirmer-envoi");
+    var badgeStatut = document.getElementById("badge-statut-compte");
     
     if (donneesUtilisateurActuel.autorise === false) {
-        banniere.style.display = "block";
-        btnEnvoi.disabled = true;
-        btnEnvoi.style.opacity = "0.4";
-        btnEnvoi.style.cursor = "not-allowed";
+        if (banniere) banniere.style.display = "block";
+        if (btnEnvoi) {
+            btnEnvoi.disabled = true;
+            btnEnvoi.style.opacity = "0.45";
+            btnEnvoi.style.cursor = "not-allowed";
+        }
+        if (badgeStatut) {
+            badgeStatut.className = "badge-statut-compte badge-attente";
+            badgeStatut.innerText = getTexteTraduit("enAttente");
+        }
     } else {
-        banniere.style.display = "none";
-        btnEnvoi.disabled = false;
-        btnEnvoi.style.opacity = "1";
-        btnEnvoi.style.cursor = "pointer";
+        if (banniere) banniere.style.display = "none";
+        if (btnEnvoi) {
+            btnEnvoi.disabled = false;
+            btnEnvoi.style.opacity = "1";
+            btnEnvoi.style.cursor = "pointer";
+        }
+        if (badgeStatut) {
+            badgeStatut.className = "badge-statut-compte badge-certifie";
+            badgeStatut.innerText = getTexteTraduit("certifie");
+        }
     }
 
     rafraichirHistorique();
 }
 
+function deconnecterClient() {
+    userSession = null;
+    donneesUtilisateurActuel = null;
+    setValeur("auth-pass", "");
+    afficherEcran("ecran-authentification");
+}
+
+function retourAccueil() {
+    if (timerProgression) {
+        clearInterval(timerProgression);
+        timerProgression = null;
+    }
+    if (donneesUtilisateurActuel) {
+        connexionReussie();
+    } else {
+        afficherEcran("ecran-authentification");
+    }
+}
+
 function rafraichirHistorique() {
     var conteneurTrans = document.getElementById("conteneur-transactions-dynamique");
+    if (!conteneurTrans) return;
     conteneurTrans.innerHTML = ""; 
 
-    if (!donneesUtilisateurActuel.transactions || donneesUtilisateurActuel.transactions.length === 0) {
-        conteneurTrans.innerHTML = '<li class="transaction-item" style="color: #64748b; font-style: italic; font-size: 13px;">Aucune opération historique disponible.</li>';
+    if (!donneesUtilisateurActuel || !donneesUtilisateurActuel.transactions || donneesUtilisateurActuel.transactions.length === 0) {
+        conteneurTrans.innerHTML = '<li class="transaction-item" style="color: #64748b; font-style: italic; font-size: 13px;">' + getTexteTraduit("aucuneOp") + '</li>';
     } else {
         donneesUtilisateurActuel.transactions.forEach(function(trans) {
             conteneurTrans.innerHTML += 
@@ -767,127 +1417,165 @@ function rafraichirHistorique() {
                         '<h5>' + trans.titre + '</h5>' + 
                         '<span>' + trans.date + '</span>' + 
                     '</div>' + 
-                    '<div class="trans-montant ' + trans.classe + '">' + trans.montant + '</div>' + 
+                    '<div class="trans-montant ' + (trans.classe || 'negatif') + '">' + trans.montant + '</div>' + 
                 '</li>';
         });
     }
 }
 
 function lancerTraitementVirement() { 
-    if (donneesUtilisateurActuel && !donneesUtilisateurActuel.autorise) {
-        alert("Opération Refusée : Compte non certifié.");
-        return;
-    }
-
-    var nomInput = document.getElementById("vir-nom").value; 
-    var ibanInput = document.getElementById("vir-iban").value; 
-    var indicatifTel = document.getElementById("vir-indicatif").value || "";
-    var telInput = document.getElementById("vir-tel").value.trim();
-    var montantInput = document.getElementById("vir-montant").value; 
-    
-    if (!telInput) { alert("Veuillez entrer le numéro de téléphone du bénéficiaire."); return; }
-    if (!montantInput || montantInput <= 0) { alert("Veuillez saisir un montant de virement valide."); return; }
-    
-    var elementsDevise = document.querySelectorAll(".devise-recap");
-    elementsDevise.forEach(function(el) { el.innerText = donneesUtilisateurActuel.devise; });
-
-    document.getElementById("rappel-montant").innerText = parseFloat(montantInput).toLocaleString('fr-FR'); 
-    
-    document.getElementById("recap-nom").innerText = nomInput || "Non spécifié"; 
-    document.getElementById("recap-iban").innerText = ibanInput || "Non spécifié"; 
-    document.getElementById("recu-benef-tel").innerText = indicatifTel + " " + telInput;
-    document.getElementById("recap-montant").innerText = parseFloat(montantInput).toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + " " + donneesUtilisateurActuel.devise;
-    document.getElementById("recu-emetteur-nom").innerText = donneesUtilisateurActuel.nom || "Client";
-    
-    var maint = new Date();
-    document.getElementById("recu-horodatage").innerText = maint.toLocaleDateString('fr-FR') + " " + maint.toLocaleTimeString('fr-FR');
-    document.getElementById("recu-ref-num").innerText = "TXN-" + maint.getFullYear() + "-" + Math.floor(100000 + Math.random() * 900000);
-
-    document.getElementById("ecran-dashboard").style.display = "none"; 
-    document.getElementById("ecran-chargement").style.display = "block";
-    executerProgression60s(); 
-}
-
-function executerProgression60s() { 
-    var pourcentage = 0; 
-    var intervalle = 100;
-    var textePourcentage = document.getElementById("pourcentage"); 
-    var barreInterne = document.getElementById("barre-interne"); 
-    var texteStatut = document.getElementById("texte-statut");
-    
-    var timer = setInterval(function() { 
-        pourcentage++; 
-        
-        if (pourcentage === 99) {
-            clearInterval(timer);
-            textePourcentage.innerText = "99%"; 
-            barreInterne.style.width = "99%";
-            texteStatut.innerText = "En attente de la signature électronique...";
-            
-            setTimeout(function() {
-                afficherEcranCode();
-            }, 1500);
+    try {
+        if (!donneesUtilisateurActuel || !donneesUtilisateurActuel.autorise) {
+            alert("Opération refusée : votre compte n'est pas encore certifié.");
             return;
         }
 
-        textePourcentage.innerText = pourcentage + "%"; 
-        barreInterne.style.width = pourcentage + "%";
+        var nomInput = getValeur("vir-nom").trim(); 
+        var ibanInput = getValeur("vir-iban").trim(); 
+        var indicatifTel = getValeur("vir-indicatif");
+        var telInput = getValeur("vir-tel").trim();
+        var montantBrutVal = getValeur("vir-montant");
+        var montantNum = analyserMontant(montantBrutVal);
+        var soldeDispoNum = analyserMontant(donneesUtilisateurActuel.solde);
+        var deviseActuelle = donneesUtilisateurActuel.devise || "€";
         
-        if (pourcentage === 15) { texteStatut.innerText = "Chiffrement des paquets financiers sécurisés..."; } 
-        else if (pourcentage === 40) { texteStatut.innerText = "Vérification de la conformité internationale anti-fraude..."; } 
-        else if (pourcentage === 65) { texteStatut.innerText = "Ouverture des canaux interbancaires d'envoi..."; } 
-        else if (pourcentage === 85) { texteStatut.innerText = "Ajustement final de la liaison de compensation..."; }
+        if (!telInput) { 
+            alert("Veuillez entrer le numéro de téléphone du bénéficiaire."); 
+            return; 
+        }
+        if (!montantBrutVal || isNaN(montantNum) || montantNum <= 0) { 
+            alert("Veuillez saisir un montant de virement valide."); 
+            return; 
+        }
+        if (montantNum > soldeDispoNum) {
+            alert("Solde insuffisant (" + formaterMontant(soldeDispoNum) + " " + deviseActuelle + " disponibles).");
+            return;
+        }
+        
+        var elementsDevise = document.querySelectorAll(".devise-recap");
+        elementsDevise.forEach(function(el) { el.innerText = deviseActuelle; });
+
+        var maint = new Date();
+        var refTxn = "TXN-" + maint.getFullYear() + "-" + Math.floor(100000 + Math.random() * 900000);
+        var horodatage = maint.toLocaleDateString('fr-FR') + " " + maint.toLocaleTimeString('fr-FR');
+        var nomEmetteur = obtenirNomReel(donneesUtilisateurActuel.nom, donneesUtilisateurActuel.email);
+
+        setTexte("rappel-montant", formaterMontant(montantNum)); 
+        setTexte("recap-nom", nomInput || "Non spécifié"); 
+        setTexte("recap-iban", ibanInput || "Non spécifié"); 
+        setTexte("recu-benef-tel", (indicatifTel + " " + telInput).trim());
+        setTexte("recap-montant", formaterMontant(montantNum) + " " + deviseActuelle);
+        setTexte("recu-emetteur-nom", nomEmetteur);
+        setTexte("recu-horodatage", horodatage);
+        setTexte("recu-ref-num", refTxn);
+
+        afficherEcran("ecran-chargement");
+        executerProgression(); 
+    } catch (e) {
+        alert("Erreur lors de l'initiation du virement : " + (e && e.message ? e.message : e));
+    }
+}
+
+function executerProgression() { 
+    if (timerProgression) {
+        clearInterval(timerProgression);
+        timerProgression = null;
+    }
+    var pourcentage = 0; 
+    var intervalle = 70;
+    var textePourcentage = document.getElementById("pourcentage"); 
+    var barreInterne = document.getElementById("barre-interne"); 
+    var texteStatut = document.getElementById("texte-statut");
+
+    if (textePourcentage) textePourcentage.innerText = "0%";
+    if (barreInterne) barreInterne.style.width = "0%";
+    if (texteStatut) texteStatut.innerText = getTexteTraduit("statutInit");
+    
+    timerProgression = setInterval(function() { 
+        pourcentage++; 
+        
+        if (pourcentage >= 99) {
+            clearInterval(timerProgression);
+            timerProgression = null;
+            if (textePourcentage) textePourcentage.innerText = "99%"; 
+            if (barreInterne) barreInterne.style.width = "99%";
+            if (texteStatut) texteStatut.innerText = getTexteTraduit("statut99");
+            
+            setTimeout(function() {
+                afficherEcranCode();
+            }, 900);
+            return;
+        }
+
+        if (textePourcentage) textePourcentage.innerText = pourcentage + "%"; 
+        if (barreInterne) barreInterne.style.width = pourcentage + "%";
+        
+        if (texteStatut) {
+            if (pourcentage === 15) { texteStatut.innerText = getTexteTraduit("statut15"); } 
+            else if (pourcentage === 40) { texteStatut.innerText = getTexteTraduit("statut40"); } 
+            else if (pourcentage === 65) { texteStatut.innerText = getTexteTraduit("statut65"); } 
+            else if (pourcentage === 85) { texteStatut.innerText = getTexteTraduit("statut85"); }
+        }
         
     }, intervalle); 
 }
 
 function afficherEcranCode() { 
-    document.getElementById("ecran-chargement").style.display = "none"; 
-    document.getElementById("ecran-code").style.display = "block"; 
+    setValeur("code-otp", "");
+    afficherEcran("ecran-code");
+}
+
+function annulerCodeOtp() {
+    connexionReussie();
 }
 
 async function finaliserTransaction() { 
-    var codeInput = document.getElementById("code-otp").value; 
+    var codeInput = getValeur("code-otp").trim(); 
     
     if (codeInput === CODE_SECRET_VIREMENT) {
-        var destinataire = document.getElementById("vir-nom").value || "Bénéficiaire";
-        var montantVirement = parseFloat(document.getElementById("vir-montant").value) || 0;
+        var destinataire = getValeur("vir-nom").trim() || "Bénéficiaire";
+        var montantVirement = analyserMontant(getValeur("vir-montant"));
+        var soldeActuelNum = analyserMontant(donneesUtilisateurActuel.solde);
+        var nouveauSolde = Math.max(0, soldeActuelNum - montantVirement);
+        var nouveauSoldeFormate = formaterMontant(nouveauSolde);
 
-        var soldeActuelNum = parseFloat(String(donneesUtilisateurActuel.solde || "0").replace(/\s/g, '').replace(',', '.'));
-        var nouveauSolde = soldeActuelNum - montantVirement;
-        if (nouveauSolde < 0) nouveauSolde = 0;
-
-        var nouveauSoldeFormate = nouveauSolde.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         donneesUtilisateurActuel.solde = nouveauSoldeFormate;
 
-        if (!donneesUtilisateurActuel.transactions) {
+        if (!Array.isArray(donneesUtilisateurActuel.transactions)) {
             donneesUtilisateurActuel.transactions = [];
         }
 
         donneesUtilisateurActuel.transactions.unshift({
             titre: "Virement à " + destinataire,
             date: new Date().toLocaleDateString('fr-FR'),
-            montant: "-" + montantVirement.toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + " " + donneesUtilisateurActuel.devise,
+            montant: "-" + formaterMontant(montantVirement) + " " + (donneesUtilisateurActuel.devise || "€"),
             classe: "negatif"
         });
 
-        await enregistrerCompteSupabase(donneesUtilisateurActuel);
+        try {
+            await enregistrerCompteSupabase(donneesUtilisateurActuel);
+        } catch (e) {}
 
-        if (clientSupabase && userSession) {
+        var sb = initialiserSupabase();
+        if (sb && userSession) {
             try {
-                await clientSupabase.from('transactions').insert([
+                await sb.from('transactions').insert([
                     { user_id: userSession.id, destinataire: destinataire, montant: montantVirement }
                 ]);
-                await clientSupabase.auth.updateUser({
+                await sb.auth.updateUser({
                     data: { solde: nouveauSoldeFormate }
                 });
-            } catch (e) { console.log("Sauvegarde Supabase transaction"); }
+            } catch (e) {}
         }
 
-        document.getElementById("ecran-code").style.display = "none"; 
-        document.getElementById("ecran-succes").style.display = "block"; 
+        setValeur("vir-nom", "");
+        setValeur("vir-iban", "");
+        setValeur("vir-tel", "");
+        setValeur("vir-montant", "");
+
+        afficherEcran("ecran-succes");
     } else {
-        alert("Code de sécurité non valide. Échec de certification.");
+        alert("Code de sécurité non valide. Échec de validation.");
     }
 }
 
@@ -896,14 +1584,23 @@ function telechargerRecuPDF() {
 }
 
 function retourTableauDeBord() { 
-    document.getElementById("ecran-succes").style.display = "none";
     connexionReussie();
 }
 
-window.onload = function() {
+window.addEventListener("DOMContentLoaded", function() {
     initialiserSupabase();
+    var selectLang = document.getElementById("select-langue");
+    if (selectLang) {
+        selectLang.addEventListener("change", function() {
+            traduirePage(this.value);
+        });
+        traduirePage(selectLang.value || "fr");
+    } else {
+        traduirePage("fr");
+    }
     changerOnglet('connexion');
-};
+    afficherEcran("ecran-authentification");
+});
 </script>
 </body>
 </html>
